@@ -2944,6 +2944,9 @@ function renderSkillTab(last) {
     const skill = last.skill || 0;
     const denominator = Math.sqrt(total / 75 + 1);
     const bestK = Math.min(1, total / 75);
+    const levelCap = total / 3;
+    const levelUsed = Math.min(last.level || 0, levelCap);
+    const twRamp = Math.max(0, Math.min(1, (total - 25) / 50));
 
     const components = [
         { 
@@ -2963,15 +2966,15 @@ function renderSkillTab(last) {
         { 
             icon: '📈', 
             name: 'Уровень', 
-            detail: `${last.level} × 1`, 
-            value: (last.level || 0) * 1, 
+            detail: `${last.level} → ${levelUsed.toFixed(1)} (потолок: боёв/3)`, 
+            value: levelUsed, 
             color: 'var(--green)' 
         },
         { 
             icon: '👑', 
             name: 'Турнирные победы', 
-            detail: `${last.tournamentWins} × 25`, 
-            value: (last.tournamentWins || 0) * 25, 
+            detail: `${last.tournamentWins} × 25 × ${(bestK * 100).toFixed(0)}% × ${(twRamp * 100).toFixed(0)}%`, 
+            value: (last.tournamentWins || 0) * 25 * bestK * twRamp, 
             color: 'var(--purple)' 
         }
     ];
