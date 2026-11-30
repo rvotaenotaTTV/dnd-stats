@@ -1004,7 +1004,21 @@ function filterValidPlayers(data) {
             player.name !== 'Unknown' &&
             player.skill > 0
         ))
-        .sort((playerA, playerB) => playerB.skill - playerA.skill);
+        .sort((playerA, playerB) => {
+            const bySkill = (playerB.skill || 0) - (playerA.skill || 0);
+            if (bySkill !== 0) return bySkill;
+
+            const byLevel = (playerB.level || 0) - (playerA.level || 0);
+            if (byLevel !== 0) return byLevel;
+
+            const fightsA = (playerA.wins || 0) + (playerA.losses || 0);
+            const fightsB = (playerB.wins || 0) + (playerB.losses || 0);
+            if (fightsB !== fightsA) return fightsB - fightsA;
+
+            const nameA = playerA.display || '';
+            const nameB = playerB.display || '';
+            return nameA < nameB ? -1 : (nameA > nameB ? 1 : 0);
+        });
 }
 
 function savePreviousRanks(players, faction, storageKey) {
