@@ -330,6 +330,22 @@ function writeStorage(key, value) {
 }
 
 
+function compareBySkillChain(a, b) {
+    const bySkill = (b.skill || 0) - (a.skill || 0);
+    if (bySkill !== 0) return bySkill;
+
+    const byLevel = (b.level || 0) - (a.level || 0);
+    if (byLevel !== 0) return byLevel;
+
+    const fightsA = (a.wins || 0) + (a.losses || 0);
+    const fightsB = (b.wins || 0) + (b.losses || 0);
+    if (fightsB !== fightsA) return fightsB - fightsA;
+
+    const nameA = a.display || '';
+    const nameB = b.display || '';
+    return nameA < nameB ? -1 : (nameA > nameB ? 1 : 0);
+}
+
 const STATS_URL = 'https://raw.githubusercontent.com/rvotaenotaTTV/dnd-stats/main/stats_data.json';
 const STATS_URL_FALLBACK = 'https://cdn.jsdelivr.net/gh/rvotaenotaTTV/dnd-stats@main/stats_data.json';
 const ARCHIVE_BASE = 'https://raw.githubusercontent.com/rvotaenotaTTV/dnd-stats/main/seasons/season_';
@@ -605,7 +621,7 @@ function renderSeason(data, seasonNum, isCurrent) {
     const heroArchive = data.heroArchive || {};
     const seasonTop = data.seasonTop && data.seasonTop.length > 0
         ? data.seasonTop
-        : [...players].filter(p => (p.skill || 0) > 0).sort((a, b) => (b.skill || 0) - (a.skill || 0));
+        : [...players].filter(p => (p.skill || 0) > 0).sort(compareBySkillChain);
     
     const territory = data.dungeonTrophies || data.territory || (data.dungeon && (data.dungeon.dungeonTrophies || data.dungeon.territory)) || { light: 0, dark: 0 };
     const totalPlayers = players.length;

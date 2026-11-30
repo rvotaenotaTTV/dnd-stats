@@ -367,6 +367,21 @@ tbody tr:nth-child(10) { animation-delay: 0.20s; }
     <a href="https://github.com/rvotaenotaTTV/dnd-stats/releases/latest" target="_blank" class="extension-btn" title="Расширение для браузера">🧩</a>
 
 <script>
+function compareBySkillChain(a, b) {
+    const bySkill = (b.skill || 0) - (a.skill || 0);
+    if (bySkill !== 0) return bySkill;
+
+    const byLevel = (b.level || 0) - (a.level || 0);
+    if (byLevel !== 0) return byLevel;
+
+    const fightsA = (a.wins || 0) + (a.losses || 0);
+    const fightsB = (b.wins || 0) + (b.losses || 0);
+    if (fightsB !== fightsA) return fightsB - fightsA;
+
+    const nameA = a.display || '';
+    const nameB = b.display || '';
+    return nameA < nameB ? -1 : (nameA > nameB ? 1 : 0);
+}
         /* =====================================================================
            1. НАСТРОЙКИ И ОБЩИЕ DOM-УТИЛИТЫ
            ===================================================================== */
@@ -1328,7 +1343,7 @@ tbody tr:nth-child(10) { animation-delay: 0.20s; }
 
 			// РЕЙТИНГ
 			html+='<div id="tab-rating" class="tab-content">';
-			const seasonTop=(data.players||[]).filter(p=>p.skill>0).sort((a,b)=>b.skill-a.skill).slice(0,10);
+			const seasonTop=(data.players||[]).filter(p=>p.skill>0).sort(compareBySkillChain).slice(0,10);
 			html+='<div class="card"><div class="card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:6px;"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/></svg> Сезонный рейтинг (SKILL)</div>';
 			if(seasonTop.length>0){
 				html+='<div class="table-container"><table id="rating-table"><thead><tr>';

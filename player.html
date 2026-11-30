@@ -443,6 +443,22 @@ body { background-image: radial-gradient(ellipse at 20% 0%, rgba(163,113,247,0.1
 /* ============================================================================
    СЕКЦИЯ 1. КОНСТАНТЫ
    ========================================================================= */
+function compareBySkillChain(a, b) {
+    const bySkill = (b.skill || 0) - (a.skill || 0);
+    if (bySkill !== 0) return bySkill;
+
+    const byLevel = (b.level || 0) - (a.level || 0);
+    if (byLevel !== 0) return byLevel;
+
+    const fightsA = (a.wins || 0) + (a.losses || 0);
+    const fightsB = (b.wins || 0) + (b.losses || 0);
+    if (fightsB !== fightsA) return fightsB - fightsA;
+
+    const nameA = a.display || '';
+    const nameB = b.display || '';
+    return nameA < nameB ? -1 : (nameA > nameB ? 1 : 0);
+}
+
 const STATS_URL = 'https://raw.githubusercontent.com/rvotaenotaTTV/dnd-stats/main/stats_data.json';
 const STATS_URL_FALLBACK = 'https://cdn.jsdelivr.net/gh/rvotaenotaTTV/dnd-stats@main/stats_data.json';
 const DATA_URL = 'https://cdn.jsdelivr.net/gh/rvotaenotaTTV/dnd-stats@main/data.json';
@@ -1133,8 +1149,8 @@ function getLeaguePlace(nickname, seasons) {
     const players = (last.data.players || [])
         .map(p => ({ ...p, faction: normalizeFaction(p.faction) }))
         .filter(p => (p.skill || 0) > 0 && p.faction);
-    const light = players.filter(p => p.faction === 'Орден Света').sort((a, b) => (b.skill || 0) - (a.skill || 0));
-    const dark = players.filter(p => p.faction === 'Культ Тьмы').sort((a, b) => (b.skill || 0) - (a.skill || 0));
+    const light = players.filter(p => p.faction === 'Орден Света').sort(compareBySkillChain);
+    const dark = players.filter(p => p.faction === 'Культ Тьмы').sort(compareBySkillChain);
     const me = players.find(p => p.display && p.display.toLowerCase() === nickname.toLowerCase());
     if (!me) return null;
     const list = me.faction === 'Орден Света' ? light : dark;
@@ -1296,7 +1312,7 @@ function compareWithTop10(nickname, seasons) {
     const last = seasons[seasons.length - 1];
     if (!last) return null;
     const allPlayers = (last.data.players || []).filter(p => (p.skill || 0) > 0);
-    const top10 = [...allPlayers].sort((a, b) => (b.skill || 0) - (a.skill || 0)).slice(0, 10);
+    const top10 = [...allPlayers].sort(compareBySkillChain).slice(0, 10);
     if (top10.length === 0) return null;
     const me = allPlayers.find(p => p.display && p.display.toLowerCase() === nickname.toLowerCase());
     if (!me) return null;
@@ -3097,7 +3113,7 @@ function getSeasonRank(p) {
     const sorted = getCurrentSeasonPlayers()
         .filter(x => (x.skill || 0) > 0)
         .filter(x => normalizeFaction(x.faction) === faction)
-        .sort((a, b) => (b.skill || 0) - (a.skill || 0));
+        .sort(compareBySkillChain);
     return sorted.findIndex(x => x.display === p.display) + 1;
 }
 function getRankByWins(p) {
