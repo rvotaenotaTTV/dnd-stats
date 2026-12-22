@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+
+<html data-theme="dark" lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <title>Арена Этерниса — Лор</title>
-	<link rel="icon" type="image/svg+xml" href="favicon.svg">
-	<meta property="og:type" content="website">
-	<meta property="og:site_name" content="Арена Этерниса">
-	<meta property="og:title" content="Арена Этерниса — Лор">
-	<meta property="og:description" content="История расколотого мира Этерниса.">
-	<meta property="og:url" content="https://rvotaenotaTTV.github.io/dnd-stats/lore.html">
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Арена Этерниса — Лор">
-	<meta name="twitter:description" content="История расколотого мира Этерниса.">
-	<link rel="stylesheet" href="theme.css">
-	<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<title>Арена Этерниса — Лор</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="website" property="og:type"/>
+<meta content="Арена Этерниса" property="og:site_name"/>
+<meta content="Арена Этерниса — Лор" property="og:title"/>
+<meta content="История расколотого мира Этерниса." property="og:description"/>
+<meta content="https://rvotaenotaTTV.github.io/dnd-stats/lore.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Арена Этерниса — Лор" name="twitter:title"/>
+<meta content="История расколотого мира Этерниса." name="twitter:description"/>
+<link href="theme.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ==========================================================================
    1. ОБЩИЕ ЭЛЕМЕНТЫ И ТЕКСТ
@@ -107,34 +108,28 @@
 .territory-card.wide { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); max-width: 100%; }
 
 /* ==========================================================================
-   8. ХРОНИКА (ТАЙМЛАЙН СЕЗОНОВ)
+   8. ХРОНИКА (СЮЖЕТНЫЕ АРКИ И АКТЫ)
    ========================================================================== */
-.chronicle-container { max-width: 800px; margin: 0 auto; position: relative; padding-left: 30px; }
-.chronicle-container::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--gold), var(--purple), var(--ice)); opacity: 0.3; }
-.chronicle-season { margin-bottom: 40px; position: relative; animation: fadeInUp .5s ease forwards; opacity: 0; }
+.chronicle-container { max-width: 800px; margin: 0 auto; position: relative; padding: 0; }
+.chronicle-container::before { display: none; }
+.chronicle-season { margin: 0 0 12px; position: relative; animation: fadeInUp .5s ease forwards; opacity: 0; }
 .chronicle-season:nth-child(1) { animation-delay: .1s; }
 .chronicle-season:nth-child(2) { animation-delay: .2s; }
 .chronicle-season:nth-child(3) { animation-delay: .3s; }
 .chronicle-season:nth-child(4) { animation-delay: .4s; }
 .chronicle-season:nth-child(5) { animation-delay: .5s; }
 @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-.season-marker { position: absolute; left: -38px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--card); border: 2px solid var(--border); z-index: 2; }
-.season-marker.current { background: var(--ice); border-color: var(--ice); box-shadow: 0 0 15px rgba(91,192,235,0.6); }
-.chronicle-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all .3s ease; background: var(--elevated); }
+.season-marker { display: none; }
+.season-marker.current { display: none; }
+.chronicle-card { border: 1px solid var(--border); border-radius: 13px; overflow: hidden; transition: all .25s ease; background: var(--elevated); }
 .chronicle-card:hover { border-color: var(--gold); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
-.chronicle-card summary { cursor: pointer; list-style: none; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.chronicle-card summary { cursor: pointer; list-style: none; padding: 13px 17px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); border-bottom: 1px solid transparent; transition: border-color .2s; }
 .chronicle-card summary::-webkit-details-marker { display: none; }
 .chronicle-card summary::after { content: '▸'; font-size: .8rem; color: var(--gold); transition: transform .3s; margin-left: 12px; flex-shrink: 0; }
 .chronicle-card[open] summary { border-bottom-color: var(--border); }
 .chronicle-card[open] summary::after { transform: rotate(90deg); }
 .chronicle-summary-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 12px; }
 .chronicle-title { font-weight: 800; font-size: 1.1rem; white-space: nowrap; }
-.chronicle-badge { padding: 4px 12px; border-radius: 20px; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; flex-shrink: 0; }
-.chronicle-badge.completed { background: rgba(240,185,11,0.1); color: var(--gold); }
-.chronicle-badge.ongoing { background: rgba(91,192,235,0.15); color: var(--ice); animation: pulseBadge 2s infinite; }
-.chronicle-badge.upcoming { background: rgba(163,113,247,0.1); color: var(--purple); }
-.chronicle-badge:empty { display: none; }
-@keyframes pulseBadge { 0%,100%{opacity:1} 50%{opacity:0.6} }
 .chronicle-content { padding: 20px; }
 .chronicle-event { margin-bottom: 15px; }
 .chronicle-event h4 { font-size: .9rem; font-weight: 700; margin: 0 0 5px; display: flex; align-items: center; gap: 8px; }
@@ -143,6 +138,22 @@
 .chronicle-quote span { display: block; margin-top: 5px; font-size: .75rem; color: var(--gold); font-weight: 600; font-style: normal; }
 .chronicle-aftermath { background: var(--card); padding: 12px 15px; border-radius: var(--radius-sm); font-size: .8rem; color: var(--muted); border: 1px dashed var(--border); }
 .chronicle-aftermath strong { color: var(--text); }
+
+
+/* Сюжетные арки и акты */
+.chronicle-arc { margin: 0 0 26px; padding: 0 0 18px; border-bottom: 1px solid var(--border); }
+.chronicle-arc:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.chronicle-arc-heading { display:flex; align-items:center; gap:14px; padding:15px 18px; margin:0 0 12px; border:1px solid rgba(240,185,11,.22); border-left:4px solid var(--gold); border-radius:14px; background:linear-gradient(110deg, rgba(240,185,11,.09), transparent 75%), var(--card); box-shadow: 0 5px 16px rgba(0,0,0,.10); }
+.chronicle-arc-icon { width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center; color:var(--gold); }
+.chronicle-arc-icon svg { width:34px; height:34px; display:block; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 2px 5px rgba(240,185,11,.16)); }
+.chronicle-act-icon { width:21px; height:21px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 21px; color:currentColor; vertical-align:-4px; margin-right:3px; }
+.chronicle-act-icon svg { width:20px; height:20px; display:block; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.chronicle-title { display:inline-flex; align-items:center; gap:5px; }
+
+.chronicle-arc-kicker { color:var(--muted); font-size:.62rem; font-weight:800; letter-spacing:1.3px; margin-bottom:3px; }
+.chronicle-arc-heading h3 { margin:0 0 4px; color:var(--gold); font-size:1.05rem; }
+.chronicle-arc-heading p { margin:0; color:var(--sub); font-size:.78rem; line-height:1.5; }
+@media (max-width:768px) { .chronicle-arc { margin-bottom:20px; padding-bottom:14px; } .chronicle-arc-heading { padding:13px 12px; gap:10px; } .chronicle-arc-icon { width:32px; height:32px; flex-basis:32px; } .chronicle-arc-icon svg { width:30px; height:30px; } .chronicle-arc-heading h3 { font-size:.92rem; } .chronicle-arc-heading p { font-size:.7rem; } }
 
 /* ==========================================================================
    9. КАРТОЧКИ КЛЮЧЕВЫХ ФИГУР
@@ -210,14 +221,13 @@
     .lore-block { padding: 12px 14px; font-size: 0.78rem; line-height: 1.65; }
     .shard-box { padding: 20px 16px; min-height: 150px; font-size: 0.78rem; }
     
-    .chronicle-container { padding-left: 18px; }
-    .chronicle-container::before { left: 9px; }
+    .chronicle-container { padding-left: 0; }
+    .chronicle-container::before { display: none; }
     .season-marker { left: -22px; width: 11px; height: 11px; top: 8px; }
-    .chronicle-season { margin-bottom: 24px; }
+    .chronicle-season { margin-bottom: 10px; }
     .chronicle-card summary { padding: 12px 14px; }
     .chronicle-summary-row { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
     .chronicle-title { font-size: 0.82rem; white-space: normal; line-height: 1.3; }
-    .chronicle-badge { font-size: 0.58rem; padding: 2px 8px; }
     .chronicle-content { padding: 14px 12px; }
     .chronicle-event { margin-bottom: 12px; }
     .chronicle-event h4 { font-size: 0.8rem; }
@@ -236,794 +246,455 @@
     
     .scroll-top { bottom: 70px; right: 16px; width: 40px; height: 40px; font-size: 1rem; }
 }
+
+/* Финальная полировка единой хроники */
+.chronicle-container { max-width: 860px; }
+.chronicle-arc { margin: 0 0 30px; padding: 0 0 24px; border-bottom: 1px solid rgba(148,163,184,.16); }
+.chronicle-arc-heading { min-height: 104px; padding: 18px 22px; margin-bottom: 14px; gap: 16px; background: linear-gradient(105deg, rgba(240,185,11,.10), rgba(240,185,11,.025) 48%, transparent 100%), var(--card); }
+.chronicle-arc-icon { width: 44px; height: 44px; flex-basis: 44px; }
+.chronicle-arc-icon svg { width: 38px; height: 38px; }
+.chronicle-arc-kicker { font-size: .64rem; letter-spacing: 1.5px; }
+.chronicle-arc-heading h3 { font-size: 1.12rem; letter-spacing: -.015em; }
+.chronicle-arc-heading p { max-width: 680px; font-size: .82rem; line-height: 1.6; }
+.chronicle-season { margin: 0 0 11px; opacity: 1; animation: none; }
+.chronicle-card { background: linear-gradient(135deg, rgba(255,255,255,.025), transparent 55%), var(--elevated); border-radius: 13px; }
+.chronicle-card summary { min-height: 54px; padding: 14px 18px; }
+.chronicle-card summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.chronicle-card summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); margin-right: 3px; }
+.chronicle-card[open] summary::after { transform: rotate(45deg); }
+.chronicle-title { white-space: normal; line-height: 1.35; font-size: 1rem; }
+.chronicle-content { padding: 22px 24px 24px; }
+.chronicle-event { margin: 0 0 20px; padding: 0 0 17px; border-bottom: 1px solid rgba(148,163,184,.11); }
+.chronicle-event:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.chronicle-event h4 { font-size: .92rem; line-height: 1.4; margin-bottom: 8px; }
+.chronicle-event p { font-size: .87rem; line-height: 1.78; color: var(--sub); }
+.chronicle-quote { margin: 18px 0 20px; padding: 15px 18px; background: linear-gradient(100deg, rgba(240,185,11,.075), rgba(240,185,11,.025)); line-height: 1.7; }
+.chronicle-aftermath { margin-top: 20px; padding: 15px 17px; line-height: 1.7; border-style: solid; border-color: rgba(240,185,11,.20); background: rgba(240,185,11,.045); }
+.faction-splits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 13px; }
+.faction-split { display:flex; flex-direction:column; gap:6px; padding:12px 13px; border:1px solid var(--border); border-radius:10px; background:rgba(255,255,255,.025); font-size:.75rem; line-height:1.55; color:var(--sub); }
+.faction-split strong { font-size:.82rem; color:var(--text); }
+.faction-split.keeper { border-top:2px solid #d6a83c; }
+.faction-split.reformer { border-top:2px solid #86c9e8; }
+.faction-split.inquisitor { border-top:2px solid #d9e0e8; }
+[hidden] { display:none !important; }
+@media (max-width:768px) {
+ .chronicle-container { width:100%; }
+ .chronicle-arc { margin-bottom:22px; padding-bottom:17px; }
+ .chronicle-arc-heading { min-height:0; padding:14px 13px; gap:11px; }
+ .chronicle-arc-icon { width:34px; height:34px; flex-basis:34px; }
+ .chronicle-arc-icon svg { width:30px; height:30px; }
+ .chronicle-arc-heading h3 { font-size:.98rem; }
+ .chronicle-arc-heading p { font-size:.74rem; }
+ .chronicle-card summary { min-height:50px; padding:12px 13px; }
+ .chronicle-title { font-size:.88rem; gap:7px; }
+ .chronicle-act-icon { width:19px; height:19px; flex-basis:19px; }
+ .chronicle-act-icon svg { width:19px; height:19px; }
+ .chronicle-content { padding:17px 14px 18px; }
+ .chronicle-event { margin-bottom:16px; padding-bottom:14px; }
+ .chronicle-event h4 { font-size:.85rem; }
+ .chronicle-event p { font-size:.82rem; line-height:1.72; }
+ .chronicle-quote { padding:12px 14px; font-size:.84rem; }
+ .chronicle-aftermath { padding:12px 13px; font-size:.78rem; }
+ .faction-splits { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-lore::before { animation:none; } *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+
 </style>
 </head>
 <body>
-    <div class="reading-progress" id="readingProgress"></div>
+<div class="reading-progress" id="readingProgress"></div>
 <div class="container">
-
-        <!-- Шапка -->
-        <header class="header">
-            <h1 class="header-title">ЛОР ЭТЕРНИСА</h1>
-            <p class="header-subtitle">История расколотого мира</p>
-            <button class="theme-toggle" data-action="toggle-theme" aria-label="Переключить тему">🌓</button>
-        </header>
-
-        <!-- Навигация -->
-		<div class="nav-wrapper">
-			<button class="nav-toggle" data-action="toggle-nav">☰ Меню</button>
-			<nav class="nav-bar" id="pageNav">
-				<div class="nav-group">
-					<span class="nav-label" role="button" tabindex="0" aria-expanded="false">
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> Арена ▾
+<!-- Шапка -->
+<header class="header">
+<h1 class="header-title">ЛОР ЭТЕРНИСА</h1>
+<p class="header-subtitle">История расколотого мира</p>
+<button aria-label="Переключить тему" class="theme-toggle" data-action="toggle-theme">🌓</button>
+</header>
+<!-- Навигация -->
+<div class="nav-wrapper">
+<button class="nav-toggle" data-action="toggle-nav">☰ Меню</button>
+<nav class="nav-bar" id="pageNav">
+<div class="nav-group">
+<span aria-expanded="false" class="nav-label" role="button" tabindex="0">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path></svg> Арена ▾
 					</span>
-					<div class="nav-dropdown">
-						<a href="index.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Статистика
+<div class="nav-dropdown">
+<a class="nav-link" href="index.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg> Статистика
 						</a>
-						<a href="league.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/></svg> Лига
+<a class="nav-link" href="league.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"></path></svg> Лига
 						</a>
-						<a href="dungeon.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Данж
+<a class="nav-link" href="dungeon.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg> Данж
 						</a>
-						<a href="logs.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Логи
+<a class="nav-link" href="logs.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> Логи
 						</a>
-						<a href="player.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Профиль
+<a class="nav-link" href="player.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> Профиль
 						</a>
-					</div>
-				</div>
-				<div class="nav-group">
-					<span class="nav-label" role="button" tabindex="0" aria-expanded="false">
-						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Инфо ▾
+</div>
+</div>
+<div class="nav-group">
+<span aria-expanded="false" class="nav-label" role="button" tabindex="0">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> Инфо ▾
 					</span>
-					<div class="nav-dropdown">
-						<a href="balance.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M12 3v18"/><path d="M3 12h18"/><path d="M8 8l8 8"/></svg> Баланс
+<div class="nav-dropdown">
+<a class="nav-link" href="balance.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M12 3v18"></path><path d="M3 12h18"></path><path d="M8 8l8 8"></path></svg> Баланс
 						</a>
-						<a href="guide.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg> Гайд
+<a class="nav-link" href="guide.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path></svg> Гайд
 						</a>
-						<a href="lore.html" class="nav-link active">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Лор
+<a class="nav-link active" href="lore.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg> Лор
 						</a>
-						<a href="seasons.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Сезоны
+<a class="nav-link" href="seasons.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><rect height="18" rx="2" ry="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg> Хроника
 						</a>
-						<a href="tavern.html" class="nav-link">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle; margin-right:4px;"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg> Таверна
+<a class="nav-link" href="tavern.html">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="vertical-align:middle; margin-right:4px;" viewbox="0 0 24 24" width="14"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" x2="6" y1="1" y2="4"></line><line x1="10" x2="10" y1="1" y2="4"></line><line x1="14" x2="14" y1="1" y2="4"></line></svg> Таверна
 						</a>
-					</div>
-				</div>
-			</nav>
-		</div>
-
-        <!-- Hero: три пути -->
-        <div class="hero-lore">
-            <p style="font-style:italic;color:var(--sub);font-size:.85rem;max-width:500px;margin:0 auto 20px">
+</div>
+</div>
+</nav>
+</div>
+<!-- Hero: три пути -->
+<div class="hero-lore">
+<p style="font-style:italic;color:var(--sub);font-size:.85rem;max-width:500px;margin:0 auto 20px">
                 «Мир расколот. Истина — не одна. Выбери, с чего начнёшь свой путь.»
             </p>
-            <div class="path-grid">
-                <a href="#factions" class="path-card">
-                    <span class="path-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg></span>
-                    <div class="path-title">Познать фракции</div>
-                    <div class="path-desc">Узнай, за кого ты сражаешься</div>
-                </a>
-                <a href="#shards-section" class="path-card">
-                    <span class="path-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span>
-                    <div class="path-title">Коснуться осколков</div>
-                    <div class="path-desc">Услышь 13 голосов расколотого мира</div>
-                </a>
-                <a href="#territory-section" class="path-card">
-                    <span class="path-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg></span>
-                    <div class="path-title">Увидеть земли</div>
-                    <div class="path-desc">Исследуй древние уголки расколотого мира</div>
-                </a>
-            </div>
-        </div>
-
-        <!-- Мир Этерниса — таблица -->
-        <div class="section gold">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+<div class="path-grid">
+<a class="path-card" href="#factions">
+<span class="path-icon"><svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path></svg></span>
+<div class="path-title">Познать фракции</div>
+<div class="path-desc">Узнай, за кого ты сражаешься</div>
+</a>
+<a class="path-card" href="#shards-section">
+<span class="path-icon"><svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32"><path d="M6 3h12l4 6-10 13L2 9z"></path><path d="M11 3L8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg></span>
+<div class="path-title">Коснуться осколков</div>
+<div class="path-desc">Услышь 13 голосов расколотого мира</div>
+</a>
+<a class="path-card" href="#territory-section">
+<span class="path-icon"><svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24" width="32"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg></span>
+<div class="path-title">Увидеть земли</div>
+<div class="path-desc">Исследуй древние уголки расколотого мира</div>
+</a>
+</div>
+</div>
+<!-- Мир Этерниса — таблица -->
+<div class="section gold">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                 Мир Этерниса
             </div>
-            <div class="table-container"><table>
-                <thead><tr><th>Название</th><th>Описание</th></tr></thead>
-                <tbody>
-                    <tr><td>Этернис</td><td>Мир, расколотый падением древнего артефакта — Солнечного Клинка</td></tr>
-                    <tr><td>Солнечный Клинок</td><td>Легендарное оружие, тысячелетия державшее равновесие между Светом и Тьмой. Раскололся, осколки разлетелись по миру</td></tr>
-                    <tr><td>Арена Тысячи Эхо</td><td>Арена, где осколки чувствуются сильнее всего. Бои здесь — ритуал, а не просто состязание</td></tr>
-                </tbody>
-            </table></div>
-        </div>
-
-        <!-- Предыстория -->
-        <div class="section gold">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+<div class="table-container"><table>
+<thead><tr><th>Название</th><th>Описание</th></tr></thead>
+<tbody>
+<tr><td>Этернис</td><td>Мир, расколотый падением древнего артефакта — Солнечного Клинка</td></tr>
+<tr><td>Солнечный Клинок</td><td>Легендарное оружие, тысячелетия державшее равновесие между Светом и Тьмой. Раскололся, осколки разлетелись по миру</td></tr>
+<tr><td>Арена Тысячи Эхо</td><td>Арена, где осколки чувствуются сильнее всего. Бои здесь — ритуал, а не просто состязание</td></tr>
+</tbody>
+</table></div>
+</div>
+<!-- Предыстория -->
+<div class="section gold">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                 Предыстория
             </div>
-            <div class="lore-block">
-                <p>Мир Этернис раскололся после падения Солнечного Клинка — древнего артефакта, который тысячелетия удерживал равновесие между Светом и Тьмой. Осколки Клинка разлетелись по всему миру, наделяя смертных невиданной силой. Те, кто нашли эти осколки, стали первыми героями — и первыми врагами.</p>
-                <p style="margin-top:12px">Так началась эпоха Вечной Дуэли.</p>
-            </div>
-        </div>
-
-        <!-- Фракции с переключателем -->
-        <div class="section purple" id="factions">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
+<div class="lore-block">
+<p>Мир Этернис раскололся после падения Солнечного Клинка — древнего артефакта, который тысячелетия удерживал равновесие между Светом и Тьмой. Осколки Клинка разлетелись по всему миру, наделяя смертных невиданной силой. Те, кто нашли эти осколки, стали первыми героями — и первыми врагами.</p>
+<p style="margin-top:12px">Так началась эпоха Вечной Дуэли.</p>
+</div>
+</div>
+<!-- Фракции с переключателем -->
+<div class="section purple" id="factions">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"></path><path d="M13 19l6-6"></path><path d="M16 16l4 4"></path><path d="M19 21l2-2"></path></svg>
                 Фракции Этерниса
             </div>
-            <p style="color:var(--sub);font-size:.85rem;margin-bottom:16px">
+<p style="color:var(--sub);font-size:.85rem;margin-bottom:16px">
                 Две силы, два взгляда на Раскол. У каждой — своя правда.
             </p>
-            <div class="faction-tabs">
-				<button class="faction-tab light active" data-action="switch-faction" data-faction="light" data-faction="light" role="tab" aria-selected="true">
-					<span style="display:flex;align-items:center;justify-content:center;gap:6px;">
-						<img src="icons/faction_light.png" style="width:24px;height:24px;object-fit:contain;" data-hide-on-error="true"> Орден Света
+<div class="faction-tabs">
+<button aria-selected="true" class="faction-tab light active" data-action="switch-faction" data-faction="light" role="tab">
+<span style="display:flex;align-items:center;justify-content:center;gap:6px;">
+<img data-hide-on-error="true" src="icons/faction_light.png" style="width:24px;height:24px;object-fit:contain;"/> Орден Света
 					</span>
-				</button>
-				<button class="faction-tab dark" data-action="switch-faction" data-faction="dark" data-faction="dark" role="tab" aria-selected="false">
-					<span style="display:flex;align-items:center;justify-content:center;gap:6px;">
-						<img src="icons/faction_dark.png" style="width:24px;height:24px;object-fit:contain;" data-hide-on-error="true"> Культ Тьмы
+</button>
+<button aria-selected="false" class="faction-tab dark" data-action="switch-faction" data-faction="dark" role="tab">
+<span style="display:flex;align-items:center;justify-content:center;gap:6px;">
+<img data-hide-on-error="true" src="icons/faction_dark.png" style="width:24px;height:24px;object-fit:contain;"/> Культ Тьмы
 					</span>
-				</button>
-            </div>
-
-            <!-- Орден Света -->
-			<div class="faction-content active" id="faction-light" role="tabpanel" aria-hidden="false">
-				<div class="faction-motto light">
-					<img src="icons/faction_light.png" style="width:32px;height:32px;object-fit:contain;" data-hide-on-error="true"> «Свет во тьме — не угаснет никогда»
+</button>
+</div>
+<!-- Орден Света -->
+<div aria-hidden="false" class="faction-content active" id="faction-light" role="tabpanel">
+<div class="faction-motto light">
+<img data-hide-on-error="true" src="icons/faction_light.png" style="width:32px;height:32px;object-fit:contain;"/> «Свет во тьме — не угаснет никогда»
 				</div>
-				
-				<!-- 1. Ключевые фигуры (Орден Света) -->
-				<div class="faction-block">
-					<div class="faction-block-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+<!-- 1. Ключевые фигуры (Орден Света) -->
+<div class="faction-block">
+<div class="faction-block-title">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         Ключевые фигуры
                     </div>
-					<div class="lore-heroes-grid">
-						<div class="lore-hero-card">
-							<img src="icons/aelion.png" alt="Аэлион" class="lore-hero-img" data-hide-on-error="true">
-							<div class="lore-hero-name">Аэлион</div>
-							<div class="lore-hero-desc">Основатель Ордена, шагнувший в Раскол во время Великой Битвы. Он не погиб — тысячу лет провёл в Бездне, став нежитью. Вернулся в мир, но отказался от Света и ушёл в Культ Тьмы, забрав с собой тех, кого отвергли все.</div>
-						</div>
-						<div class="lore-hero-card">
-							<img src="icons/seraphim.png" alt="Серафим" class="lore-hero-img" data-hide-on-error="true">
-							<div class="lore-hero-name">Серафим</div>
-							<div class="lore-hero-desc">Ученик Аэлиона, связанный с ним через осколок. Двадцать лет ждал учителя, чтобы найти и понять. Возглавил Орден после раскола, но на его плечах теперь лежит война, которую он не выбирал.</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- 2. История -->
-				<div class="faction-block">
-					<div class="faction-block-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+<div class="lore-heroes-grid">
+<div class="lore-hero-card">
+<img alt="Аэлион" class="lore-hero-img" data-hide-on-error="true" src="icons/aelion.png"/>
+<div class="lore-hero-name">Аэлион</div>
+<div class="lore-hero-desc">Основатель Ордена, шагнувший в Раскол во время Великой Битвы. Он не погиб — тысячу лет провёл в Бездне, став нежитью. Вернулся в мир, но не вернулся к прежнему Свету: тысяча лет в Бездне изменили его взгляд на раскол. Он ушёл в Культ Тьмы и собрал рядом тех, кого отвергли обе стороны.</div>
+</div>
+<div class="lore-hero-card">
+<img alt="Серафим" class="lore-hero-img" data-hide-on-error="true" src="icons/seraphim.png"/>
+<div class="lore-hero-name">Серафим</div>
+<div class="lore-hero-desc">Ученик Аэлиона, связанный с ним через осколок. Долгие годы ждал учителя, чтобы найти и понять. Возглавил Орден после раскола, но на его плечах теперь лежит война, которую он не выбирал.</div>
+</div>
+</div>
+</div>
+<!-- 2. История -->
+<div class="faction-block">
+<div class="faction-block-title">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         История
                     </div>
-					<div class="faction-block-text">
-						Орден был основан паладином Аэлионом, первым, кто поднял осколок Солнечного Клинка над головой и поклялся защищать слабых. Сегодня Орден — это рыцари, жрецы и маги, которые верят, что сила должна служить добру. Их цитадель — Сияющий Шпиль — стоит на месте падения Клинка.<br><br>
-						Аэлион не проиграл ни одной дуэли. Но и не убил ни одного врага. Все, кто сражался с ним, оставались живы. Некоторые даже присоединялись к Ордену.<br><br>
+<div class="faction-block-text">
+						Орден был основан паладином Аэлионом, первым, кто поднял осколок Солнечного Клинка над головой и поклялся защищать слабых. Сегодня Орден — это рыцари, жрецы и маги, которые верят, что сила должна служить добру. Их цитадель — Сияющий Шпиль — стоит на месте падения Клинка.<br/><br/>
+						Аэлион не проиграл ни одной дуэли. Но и не убил ни одного врага. Все, кто сражался с ним, оставались живы. Некоторые даже присоединялись к Ордену.<br/><br/>
 						Во время Битвы Раскола Аэлион шагнул в центр раскола, чтобы удержать мир от полного уничтожения. С тех пор его никто не видел. Но его осколок остался — он хранится в Сияющем Шпиле.
 					</div>
-				</div>
-
-				<!-- 3. Философия -->
-				<div class="faction-block">
-					<div class="faction-block-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+</div>
+<!-- 3. Философия -->
+<div class="faction-block">
+<div class="faction-block-title">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                         Философия
                     </div>
-					<div class="faction-block-text" style="font-style:italic;">
+<div class="faction-block-text" style="font-style:italic;">
 						«Сила — это ответственность. Мы не прячемся во тьме, мы освещаем её.»
 					</div>
+</div>
+</div>
+<!-- Культ Тьмы -->
+<div aria-hidden="true" class="faction-content" id="faction-dark" role="tabpanel">
+<div class="faction-motto dark">
+<img data-hide-on-error="true" src="icons/faction_dark.png" style="width:32px;height:32px;object-fit:contain;"/> «Истинная сила рождается в тени»
 				</div>
-			</div>
-
-            <!-- Культ Тьмы -->
-			<div class="faction-content" id="faction-dark" role="tabpanel" aria-hidden="true">
-				<div class="faction-motto dark">
-					<img src="icons/faction_dark.png" style="width:32px;height:32px;object-fit:contain;" data-hide-on-error="true"> «Истинная сила рождается в тени»
-				</div>
-				
-				<!-- 1. Ключевые фигуры (Культ Тьмы) -->
-				<div class="faction-block">
-					<div class="faction-block-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+<!-- 1. Ключевые фигуры (Культ Тьмы) -->
+<div class="faction-block">
+<div class="faction-block-title">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         Ключевые фигуры
                     </div>
-					<div class="lore-heroes-grid">
-						<div class="lore-hero-card">
-							<img src="icons/narrator.png" alt="Повествовательница" class="lore-hero-img" data-hide-on-error="true">
-							<div class="lore-hero-name">Повествовательница</div>
-							<div class="lore-hero-desc">Древняя эльфийка-летописец. Всё, что она пишет, становится реальностью. Она основала Культ Тьмы и вела хронику мира тысячу лет. Но она до сих пор не дописала финал Аэлиона — и это её главная тайна.</div>
-						</div>
-						<div class="lore-hero-card">
-							<img src="icons/zara.png" alt="Зара" class="lore-hero-img" data-hide-on-error="true">
-							<div class="lore-hero-name">Зара</div>
-							<div class="lore-hero-desc">Тёмная владычица, тифлинг. Она слышит Бездну как дом и знает её тропы лучше, чем кто-либо из живых. Во время экспедиции она вела группу сквозь Разлом. Сейчас она с Тифлингами — ждёт, когда война дойдёт до её дома.</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- 2. История -->
-				<div class="faction-block">
-					<div class="faction-block-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+<div class="lore-heroes-grid">
+<div class="lore-hero-card">
+<img alt="Повествовательница" class="lore-hero-img" data-hide-on-error="true" src="icons/narrator.png"/>
+<div class="lore-hero-name">Повествовательница</div>
+<div class="lore-hero-desc">Древняя эльфийка-летописец. Всё, что она пишет, становится реальностью. Она основала Культ Тьмы и вела хронику мира тысячу лет. Но она до сих пор не дописала финал Аэлиона — и это её главная тайна.</div>
+</div>
+<div class="lore-hero-card">
+<img alt="Зара" class="lore-hero-img" data-hide-on-error="true" src="icons/zara.png"/>
+<div class="lore-hero-name">Зара</div>
+<div class="lore-hero-desc">Тёмная владычица, тифлинг. Она слышит Бездну как дом и знает её тропы лучше, чем кто-либо из живых. Во время экспедиции она вела группу сквозь Разлом. Сейчас она с Тифлингами — ждёт, когда война дойдёт до её дома.</div>
+</div>
+</div>
+</div>
+<!-- 2. История -->
+<div class="faction-block">
+<div class="faction-block-title">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
                         История
                     </div>
-					<div class="faction-block-text">
-						Никто не знает истинного имени основателя Культа. Говорят, это была древняя эльфийка, познавшая природу осколков глубже, чем кто-либо из смертных. Её называют Повествовательницей — ведь всё, что она пишет, становится реальностью. Она наблюдала за Битвой Раскола и ушла в тень, когда Аэлион шагнул в центр раскола.<br><br>
-						Она никогда не сражалась сама. Вместо этого она находила тех, кто сразится за неё, и вписывала их имена в свою летопись. Никто не знает, сколько у неё было учеников. Говорят, десятки. Говорят, сотни.<br><br>
+<div class="faction-block-text">
+						Культ Тьмы, как и Орден Света, возник в первые годы после Раскола. Его основала древняя эльфийка, известная миру как Повествовательница. Она наблюдала за Битвой Раскола и ушла в тень, когда Аэлион шагнул в центр раскола. Её перо стало для Культа не оружием, а способом влиять на ход событий.<br/><br/>
+						Она никогда не брала в руки оружие. Вместо этого она находила тех, кто сразится за неё, вписывала их имена в летопись и могла менять сам ход борьбы своим пером. Никто не знает, сколько у неё было учеников. Говорят, десятки. Говорят, сотни.<br/><br/>
 						Культ не скрывается — его храмы открыты для всех, кто ищет могущество. Их символ — новолуние — напоминает, что даже в полной темноте можно разглядеть путь. И пока пишется эта хроника, Тьма будет ждать.
 					</div>
-				</div>
-
-				<!-- 3. Философия -->
-				<div class="faction-block">
-					<div class="faction-block-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</div>
+<!-- 3. Философия -->
+<div class="faction-block">
+<div class="faction-block-title">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                         Философия
                     </div>
-					<div class="faction-block-text" style="font-style:italic;">
+<div class="faction-block-text" style="font-style:italic;">
 						«Свет обжигает. Тьма принимает. Выбирай, кем ты хочешь стать.»
 					</div>
-				</div>
-			</div>
-        </div>
-
-		<!-- Расы (Генерируется в JS) -->
-        <div class="section gold" id="races-section">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+</div>
+</div>
+</div>
+<!-- Расы (Генерируется в JS) -->
+<div class="section gold" id="races-section">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
                 Расы Этерниса
             </div>
-            <div class="race-grid" id="race-grid"></div>
-        </div>
-
-		<!-- Земли Этерниса -->
-		<div class="section gold" id="territory-section">
-			<div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" y1="3" x2="9" y2="18"></line><line x1="15" y1="6" x2="15" y2="21"></line></svg>
+<div class="race-grid" id="race-grid"></div>
+</div>
+<!-- Земли Этерниса -->
+<div class="section gold" id="territory-section">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon><line x1="9" x2="9" y1="3" y2="18"></line><line x1="15" x2="15" y1="6" y2="21"></line></svg>
                 Земли Этерниса
             </div>
-
-            <!-- Вечные цитадели -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
-                <div class="territory-card" style="--territory-color: var(--gold); --territory-glow: rgba(240,185,11,0.08); --territory-glow-lg: rgba(240,185,11,0.16); --territory-corner: rgba(240,185,11,0.08); background: linear-gradient(160deg, var(--elevated), rgba(240,185,11,0.04)); padding-right: 16px;">
-                    <div style="text-align:center">
-                        <div style="font-size:1.5rem;margin-bottom:4px">✨</div>
-                        <div style="font-weight:700;color:var(--gold);font-size:.85rem">Сияющий Шпиль</div>
-                        <div style="font-size:.68rem;color:var(--muted);margin-top:4px;font-style:italic">Там, где свет не гаснет</div>
-                        <div style="font-size:.7rem;color:var(--sub);margin-top:8px;line-height:1.5;font-style:italic">Цитадель Ордена Света, возведённая на месте падения Клинка. Каждый камень здесь пропитан светом. Говорят, в главном зале до сих пор хранится осколок Аэлиона, и он всё ещё тёплый.</div>
-                    </div>
-                </div>
-                <div class="territory-card" style="--territory-color: var(--purple); --territory-glow: rgba(163,113,247,0.08); --territory-glow-lg: rgba(163,113,247,0.16); --territory-corner: rgba(163,113,247,0.08); background: linear-gradient(160deg, var(--elevated), rgba(163,113,247,0.04)); padding-right: 16px;">
-                    <div style="text-align:center">
-                        <div style="font-size:1.5rem;margin-bottom:4px">🌫️</div>
-                        <div style="font-weight:700;color:var(--purple);font-size:.85rem">Зал Повествователя</div>
-                        <div style="font-size:.68rem;color:var(--muted);margin-top:4px;font-style:italic">Там, где тени говорят</div>
-                        <div style="font-size:.7rem;color:var(--sub);margin-top:8px;line-height:1.5;font-style:italic">Тайное убежище основателя Культа Тьмы. Реальность здесь подвластна воле, а тени шепчут забытые истины. Лишь избранные находят сюда дорогу.</div>
-                    </div>
-                </div>
-            </div>
-
-			<p style="color:var(--sub);font-size:.78rem;margin-bottom:14px;text-align:center">
+<!-- Вечные цитадели -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+<div class="territory-card" style="--territory-color: var(--gold); --territory-glow: rgba(240,185,11,0.08); --territory-glow-lg: rgba(240,185,11,0.16); --territory-corner: rgba(240,185,11,0.08); background: linear-gradient(160deg, var(--elevated), rgba(240,185,11,0.04)); padding-right: 16px;">
+<div style="text-align:center">
+<div style="font-size:1.5rem;margin-bottom:4px">✨</div>
+<div style="font-weight:700;color:var(--gold);font-size:.85rem">Сияющий Шпиль</div>
+<div style="font-size:.68rem;color:var(--muted);margin-top:4px;font-style:italic">Там, где свет не гаснет</div>
+<div style="font-size:.7rem;color:var(--sub);margin-top:8px;line-height:1.5;font-style:italic">Цитадель Ордена Света, возведённая на месте падения Клинка. Каждый камень здесь пропитан светом. Говорят, в главном зале до сих пор хранится осколок Аэлиона, и он всё ещё тёплый.</div>
+</div>
+</div>
+<div class="territory-card" style="--territory-color: var(--purple); --territory-glow: rgba(163,113,247,0.08); --territory-glow-lg: rgba(163,113,247,0.16); --territory-corner: rgba(163,113,247,0.08); background: linear-gradient(160deg, var(--elevated), rgba(163,113,247,0.04)); padding-right: 16px;">
+<div style="text-align:center">
+<div style="font-size:1.5rem;margin-bottom:4px">🌫️</div>
+<div style="font-weight:700;color:var(--purple);font-size:.85rem">Зал Повествователя</div>
+<div style="font-size:.68rem;color:var(--muted);margin-top:4px;font-style:italic">Там, где тени говорят</div>
+<div style="font-size:.7rem;color:var(--sub);margin-top:8px;line-height:1.5;font-style:italic">Тайное убежище основателя Культа Тьмы. Реальность здесь подвластна воле, а тени шепчут забытые истины. Лишь избранные находят сюда дорогу.</div>
+</div>
+</div>
+</div>
+<p style="color:var(--sub);font-size:.78rem;margin-bottom:14px;text-align:center">
 				Земли Этерниса. Прислушайся. Они говорят.
 			</p>
-			<div class="territory-grid" id="territoryGrid"></div>
-		</div>
-
-        <!-- Герои и осколки (Генерируется в JS) -->
-        <div class="section gold">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+<div class="territory-grid" id="territoryGrid"></div>
+</div>
+<!-- Герои и осколки (Генерируется в JS) -->
+<div class="section gold">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
                 Герои и осколки
             </div>
-            <p style="margin-bottom:12px;color:var(--sub);font-size:.85rem">Каждый класс — это путь, которым осколок проявился в герое:</p>
-            <div class="table-container"><table>
-                <thead><tr><th>Класс</th><th>Как осколок изменил героя</th><th style="text-align:center;width:44px">⚔</th></tr></thead>
-                <tbody id="heroes-tbody"></tbody>
-            </table></div>
-            <p style="margin-top:8px;font-size:.8rem;color:var(--muted)">Свет = склонность к Свету &nbsp;|&nbsp; Тьма = склонность к Тьме</p>
-        </div>
-		
-		<!-- 13 осколков -->
-        <div class="section gold" id="shards-section">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3L8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+<p style="margin-bottom:12px;color:var(--sub);font-size:.85rem">Каждый класс — это путь, которым осколок проявился в герое:</p>
+<div class="table-container"><table>
+<thead><tr><th>Класс</th><th>Как осколок изменил героя</th><th style="text-align:center;width:44px">⚔</th></tr></thead>
+<tbody id="heroes-tbody"></tbody>
+</table></div>
+<p style="margin-top:8px;font-size:.8rem;color:var(--muted)">Свет = склонность к Свету  |  Тьма = склонность к Тьме</p>
+</div>
+<!-- 13 осколков -->
+<div class="section gold" id="shards-section">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M6 3h12l4 6-10 13L2 9z"></path><path d="M11 3L8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg>
                 Тринадцать осколков. Тринадцать голосов. Тринадцать причин почему.
             </div>
-            <div class="shard-box" id="shard-display" data-action="random-shard" role="button" tabindex="0" aria-label="Показать случайный осколок" title="Кликни, чтобы услышать другой осколок"></div>
-            <p style="text-align:center;margin-top:12px;font-size:.8rem;color:var(--muted)">
+<div aria-label="Показать случайный осколок" class="shard-box" data-action="random-shard" id="shard-display" role="button" tabindex="0" title="Кликни, чтобы услышать другой осколок"></div>
+<p style="text-align:center;margin-top:12px;font-size:.8rem;color:var(--muted)">
                 Каждый раз — случайный осколок. Некоторые лгут. Некоторые молчат. Некоторые говорят голосами тех, кто ещё жив.
             </p>
-        </div>
-
-        <!-- ХРОНИКИ РАСКОЛА -->
-        <div class="section gold" id="timeline-section">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+</div>
+<!-- ХРОНИКИ РАСКОЛА -->
+<div class="section gold" id="timeline-section">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
                 Хроники Раскола
             </div>
-
-            <div class="chronicle-container">
-                <!-- Сезон 1 -->
-                <div class="chronicle-season" data-season="1">
-                    <div class="season-marker"></div>
-                    <details class="chronicle-card">
-                        <summary>
-                            <span class="chronicle-summary-row">
-                                <span class="chronicle-title" style="color:var(--gold)">🏁 1: Рождение Арены</span>
-                                <span class="chronicle-badge"></span>
-                            </span>
-                        </summary>
-                        <div class="chronicle-content">
-                            <div class="chronicle-event">
-                                <h4>⚡ Падение Клинка</h4>
-                                <p>Солнечный Клинок пал с небес, расколов реальность. Его осколки разлетелись по миру, наделяя смертных невиданной силой. Паладин Аэлион первым поднял осколок над головой и основал Орден Света. Его цитадель — Сияющий Шпиль — выросла на месте падения Клинка.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>⚔️ Первые дуэли</h4>
-                                <p>Арена Тысячи Эхо ещё не знала правил. Бои шли насмерть. Аэлион не проиграл ни одного сражения — но и не убил ни одного врага. Некоторые из побеждённых... присоединялись к Ордену.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>🌑 Великая Битва Раскола</h4>
-                                <p>Аэлион шагнул в эпицентр Раскола — и исчез. Мир решил, что он погиб. Но его осколок остался в Сияющем Шпиле. И он всё ещё тёплый.</p>
-                            </div>
-                            <div class="chronicle-quote">
-                                «Я думал, что спасаю мир. Я ошибался. Я спасал только себя... Клинок не падал. Его отпустили.»
-                                <span>— Осколок Аэлиона</span>
-                            </div>
-                            <div class="chronicle-aftermath">
-                                <strong>Итог:</strong> Повествовательница, чьё слово становится реальностью, начала вести Хроники. Никто не знает, что она не дописала Аэлиону финал.
-                            </div>
-                        </div>
-                    </details>
-                </div>
-
-                <!-- Сезон 2 -->
-                <div class="chronicle-season" data-season="2">
-                    <div class="season-marker"></div>
-                    <details class="chronicle-card">
-                        <summary>
-                            <span class="chronicle-summary-row">
-                                <span class="chronicle-title" style="color:var(--red)">🔥 2: Эпоха Легенд</span>
-                                <span class="chronicle-badge"></span>
-                            </span>
-                        </summary>
-                        <div class="chronicle-content">
-                            <div class="chronicle-event">
-                                <h4>🐱 Прибытие Табакси</h4>
-                                <p>Корабли без капитанов вошли в Порт Дрейфующих. С них сошли Табакси — кошачий народ без памяти о прошлом. Никто не помнит их до Раскола. Они принесли с собой любопытство, игральные кости и вопросы без ответов.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>🔥 Кузня зажглась</h4>
-                                <p>Дворфы ударили в молоты. Кузня Расколотых загорелась — и не гаснет до сих пор. Орки спустились с гор: не за войной — за испытанием. Эльфы ушли глубже в леса. Нежить проснулась.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>⚖️ Третья сила</h4>
-                                <p>Мир перестал быть чёрно-белым. К Свету и Тьме добавились те, кто не выбирал сторону — и не собирался выбирать.</p>
-                            </div>
-                            <div class="chronicle-quote">
-                                «Нас было девять, когда мы вошли в Порт. Нас стало восемь, когда мы вышли. Но мы не помним, кто ушёл. Мы проверили имена. Все девять на месте.»
-                                <span>— Табакси-капитан</span>
-                            </div>
-                            <div class="chronicle-aftermath">
-                                <strong>Итог:</strong> Сформировался баланс сил. Арена Тысячи Эхо стала местом, где решаются судьбы земель.
-                            </div>
-                        </div>
-                    </details>
-                </div>
-
-                <!-- Сезон 3 -->
-                <div class="chronicle-season" data-season="3">
-                    <div class="season-marker"></div>
-                    <details class="chronicle-card">
-                        <summary>
-                            <span class="chronicle-summary-row">
-                                <span class="chronicle-title" style="color:var(--purple)">🩸 3: Кровь Бездны</span>
-                                <span class="chronicle-badge"></span>
-                            </span>
-                        </summary>
-                        <div class="chronicle-content">
-                            <div class="chronicle-event">
-                                <h4>😈 Пришествие Тифлингов</h4>
-                                <p>Разлом открылся. Из глубин вышли Тифлинги — потомки союза смертных и демонов. Их не ждали. Их боялись. Но первый же Тифлинг, поднявший осколок, услышал голос Бездны — не как хозяина, а как равного.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>🕯️ Зов из Бездны</h4>
-                                <p>Стало известно: <strong>Аэлион жив</strong>. Тысячу лет он провёл в Бездне. Один. Его осколок всё ещё тёплый — он хранится в Сияющем Шпиле и зовёт.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>🧭 Сбор экспедиции</h4>
-                                <p>Серафим — ученик Аэлиона — поклялся найти учителя. Зара — тифлинг, слышащая зов Бездны — вызвалась вести. Чемпион Великой Лиги и ГуангГуанг присоединились. Повествовательница согласилась записывать.</p>
-                            </div>
-                            <div class="chronicle-quote">
-                                «Аэлион жив. Тысячу лет он провёл в Бездне. Один. Я отправляюсь за ним. Не ждите нас. Но молитесь.»
-                                <span>— Из манифеста Серафима</span>
-                            </div>
-                            <div class="chronicle-aftermath">
-                                <strong>Итог:</strong> Орден Света и Культ Тьмы снарядили экспедицию в Разлом. Серафим, Зара, ГуангГуанг, Чемпион и Повествовательница спустились в Бездну.
-                            </div>
-                        </div>
-                    </details>
-                </div>
-
-                <!-- Сезон 4 -->
-                <div class="chronicle-season" data-season="4">
-                    <div class="season-marker"></div>
-                    <details class="chronicle-card">
-                        <summary>
-                            <span class="chronicle-summary-row">
-                                <span class="chronicle-title" style="color:var(--ice)">🕯️ 4: Экспедиция</span>
-                                <span class="chronicle-badge"></span>
-                            </span>
-                        </summary>
-                        <div class="chronicle-content">
-                            <div class="chronicle-event">
-                                <h4>🕳️ Спуск в Бездну</h4>
-                                <p>Серафим, Зара, ГуангГуанг, Чемпион и Повествовательница спустились в Разлом. Четыре недели пути через Бездну. ГуангГуанг исчез на третьей неделе и оказался у цели раньше всех — сидел у костра с Аэлионом и пил пиво.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>💀 Трон в Бездне</h4>
-                                <p>В центре Разлома они нашли Аэлиона на троне. Тысяча лет одиночества превратили его в нежить. Он держал Разлом открытым, чтобы Серафим нашёл дорогу. Он передал осколок ученику и отказался возвращаться.</p>
-                            </div>
-                            <div class="chronicle-event">
-                                <h4>🎲 Ставка ГуангГуанга</h4>
-                                <p>Аэлион и ГуангГуанг остались у костра. ГуангГуанг признался: он поставил на Аэлиона тысячу лет назад — на то, что тот выберет правильную сторону. Ставка ещё не сыграла.</p>
-                            </div>
-                            <div class="chronicle-quote">
-                                «Я держал Разлом открытым, чтобы ты нашёл дорогу. Ты пришёл. Теперь веди. Я свой путь закончил.»
-                                <span>— Аэлион, Серафиму</span>
-                            </div>
-                            <div class="chronicle-aftermath">
-                                <strong>Итог:</strong> Серафим получил право вести Орден. Но его тайная молитва о смерти учителя осталась в дневнике Повествовательницы. Мир замер в ожидании.
-                            </div>
-                        </div>
-                    </details>
-                </div>
-
-                <!-- Сезон 5 -->
-                <div class="chronicle-season" data-season="5">
-                    <div class="season-marker"></div>
-                    <details class="chronicle-card">
-                        <summary>
-                            <span class="chronicle-summary-row">
-                                <span class="chronicle-title" style="color:var(--orange)">⚡ 5: Раскол Ордена</span>
-                                <span class="chronicle-badge"></span>
-                            </span>
-                        </summary>
-						<div class="chronicle-content">
-							<div class="chronicle-event">
-								<h4>📓 Дневник прочитан</h4>
-								<p>Серафим вернулся с осколком. Дневник Повествовательницы прочитан. Орден Света раскололся на три фракции.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🛡️ Хранители</h4>
-								<p>«Аэлион жив. Мы ждём.» Хотят оставить трон пустым. Лидеры — старые рыцари, потомки первых паладинов, хранящие традицию тысячу лет. Цвет: тёплое золото.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>⚡ Реформаторы</h4>
-								<p>«Учитель выбрал ученика. Мы идём дальше.» Признают Серафима новым главой. Лидер — Серафим и молодые рыцари. Цвет: ледяное золото.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🔥 Инквизиторы</h4>
-								<p>«Он молился о смерти учителя. Бездна слышала.» Обвиняют Серафима в предательстве. Но их подозрения идут дальше: Аэлион провёл в Бездне тысячу лет — дневник намекает, что он изменился. Инквизиторы требуют забыть старого основателя и построить новый Орден. Ни ученик, ни учитель им не нужны. Цвет: белое золото.</p>
-							</div>
-							<div class="chronicle-quote">
-								«Он молился о смерти учителя. И Бездна слышала эту молитву. А учитель — разве он всё ещё наш? Тысяча лет в Бездне не делает святым.»
-								<span>— Инквизитор</span>
-							</div>
-							<div class="chronicle-aftermath">
-								<strong>Итог:</strong> Игроки выбирают сторону. Дуэли решат, кто поведёт Орден в будущее — и будет ли в этом будущем место Аэлиону. Бездна открывается как восьмая локация. Культ Тьмы наблюдает и набирает силу.
-							</div>
-						</div>
-                    </details>
-                </div>
-				
-				<!-- Сезон 6 -->
-                <div class="chronicle-season" data-season="6">
-                    <div class="season-marker"></div>
-                    <details class="chronicle-card">
-						<summary>
-							<span class="chronicle-summary-row">
-								<span class="chronicle-title" style="color:var(--red)">💀 6: Возвращение</span>
-								<span class="chronicle-badge"></span>
-							</span>
-						</summary>
-						<div class="chronicle-content">
-							<div class="chronicle-event">
-								<h4>🌀 Турнир 2×2</h4>
-								<p>Арена впервые принимает парный формат. Мир больше не верит в одиночек. Победители войдут в хронику как <strong>Наследники Осколка</strong> — те, кто доказал: сила в союзе.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>💀 Аэлион выходит</h4>
-								<p>Он появляется у Эпицентра Раскола без сияния и клича. Нежить. Тишина. Тысяча лет в глазах. ГуангГуанг идёт рядом. Молчит. Пьёт пиво.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🛡️ Орден замер</h4>
-								<p>Серафим встречает учителя один. Аэлион отдаёт осколок и уходит — не в Сияющий Шпиль, а в Зал Повествователя. Реформаторы ликуют, но тревога уже ползёт по залу: основатель Света выбрал Тьму. Хранители разбиты. Инквизиторы молчат — их молчание страшнее крика.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🕯️ Культ принимает</h4>
-								<p>Повествовательница встречает Аэлиона у входа. Не удивлена. Будто ждала тысячу лет.</p>
-							</div>
-							<div class="chronicle-quote">
-								«Ты пришёл. Значит, я дописала правильно... Я оставила пустую страницу для тебя.»
-								<span>— Повествовательница</span>
-							</div>
-							<div class="chronicle-event">
-								<h4>🎲 Ставка</h4>
-								<p>ГуангГуанг вернулся в таверну. Наливает пиво. Его спрашивают: «Ты сидел с ним у костра. Что он сказал?» Он улыбается. Глаза не улыбаются.</p>
-							</div>
-							<div class="chronicle-quote">
-								«Я поставил на него тысячу лет назад. Ставка ещё не сыграла.»
-								<span>— ГуангГуанг</span>
-							</div>
-							<div class="chronicle-aftermath">
-								<strong>Итог:</strong> Аэлион во Тьме. Серафим ведёт Свет. В Зале Повествователя впервые за тысячу лет рождается вопрос: кто поведёт Тьму? Ответ даст Арена.
-							</div>
-						</div>
-					</details>
-				</div>
-				
-				<!-- Сезон 7 -->
-				<div class="chronicle-season" data-season="7">
-					<div class="season-marker"></div>
-					<details class="chronicle-card">
-						<summary>
-							<span class="chronicle-summary-row">
-								<span class="chronicle-title" style="color:var(--purple)">🌑 7: Восход</span>
-								<span class="chronicle-badge"></span>
-							</span>
-						</summary>
-						<div class="chronicle-content">
-							<div class="chronicle-event">
-								<h4>⚗️ Кузня открывает ворота</h4>
-								<p>Дворфы веками стояли в стороне. Но тот, кто прошёл Бездну и вернулся, доказал: Серафим — не временщик. Кузня Расколотых присягает Свету. Молоты бьют в такт с Сияющим Шпилем. Из подземелий выходят Алхимики — те, кто не куёт осколки, а растворяет их в зельях.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>💀 Аэлион собирает нежить</h4>
-								<p>Он вошёл в Зал Повествователя — и не остановился. Аэлион идёт по землям Этерниса и собирает тех, кого отвергли оба лагеря. Нежить. Изгнанников. Тех, кто переступил грань и не нашёл дороги назад. Он не проповедует. Он просто говорит: «Идите за мной — и вам больше не придётся прятаться.»</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>⚔️ Культ усиливается</h4>
-								<p>Культ Тьмы впервые за тысячу лет получает армию. Не шёпот в тенях — а силу, что стоит открыто. Повествовательница не мешает. Она пишет. Её перо — не против меча Аэлиона. Оно — рядом. Но в Зале уже шепчутся: если Аэлион поведёт Культ к войне, кто останется в тени?</p>
-							</div>
-							<div class="chronicle-quote">
-								«Он не вернулся, чтобы ждать. Он вернулся, чтобы вести.»
-								<span>— Повествовательница</span>
-							</div>
-							<div class="chronicle-event">
-								<h4>🛡️ Серафим готовится</h4>
-								<p>Серафим видит: учитель не пришёл к нему. Он пришёл за своими. И теперь Свет и Тьма стоят друг напротив друга не как две философии, а как две армии. Серафим собирает Орден. Дворфы куют. Алхимики варят. Свет впервые за тысячу лет готовится не к турниру, а к настоящей битве.</p>
-							</div>
-							<div class="chronicle-aftermath">
-								<strong>Итог:</strong> Дворфы со Светом. Алхимики выходят из тени. Аэлион собирает нежить и ведёт Культ к открытой силе. Серафим готовит Орден к битве. Этернис впервые за тысячу лет стоит на пороге настоящей войны.
-							</div>
-						</div>
-					</details>
-				</div>
-				
-				<!-- Сезон 8 (текущий) -->
-				<div class="chronicle-season" data-season="8">
-					<div class="season-marker"></div>
-					<details class="chronicle-card" open>
-						<summary>
-							<span class="chronicle-summary-row">
-								<span class="chronicle-title" style="color:var(--red)">⚔️ 8: Война</span>
-								<span class="chronicle-badge"></span>
-							</span>
-						</summary>
-						<div class="chronicle-content">
-							
-							<div class="chronicle-event">
-								<h4>🗺️ Захват территорий</h4>
-								<p>Дуэли на Арене закончились. Началась настоящая война. Девять земель Этерниса горят одна за другой, и каждый удар клинка теперь отзывается эхом на фронте. Чтобы забрать текущую территорию, фракции нужно первой набрать 150 побед. Линия фронта сдвигается, счёт обнуляется — и начинается битва за следующую землю. Но чем ближе к финалу, тем выше ставки. Сияющий Шпиль и Зал Повествователя — последние две цитадели. Победы здесь приносят вдвое больше очков. Это рубеж, с которого назад уже не отступить.</p>
-							</div>
-
-							<div class="chronicle-event">
-								<h4>🌲 Изумрудный Круг</h4>
-								<p>Эльфы больше не могут прятаться за листвой. Война дошла до их границ. Изумрудный Круг, зажатый между снежными пиками орков и раскалёнными горнами дворфов, вступает в бой. Тот, кто захватит лес, получит доступ к древней магии корней, что питает этот мир. Тот, кто проиграет — потеряет последнее место, где можно укрыться от войны. Эльфы не служат ни Свету, ни Тьме. Они служат Лесу. И теперь Лес будет сражаться.</p>
-							</div>
-
-							<div class="chronicle-event">
-								<h4>💀 Учитель и ученик</h4>
-								<p>Аэлион и Серафим не поднимают мечей. Но их тени стоят за спиной каждого бойца. Учитель против ученика — уже не на Арене, а на карте мира. Свет ведёт свои армии именем Серафима, Тьма — именем Аэлиона. Две силы сражаются не за землю. Они сражаются за правду, которую каждый из них видит по-своему. И чем больше земель падает, тем тоньше становится грань между ними.</p>
-							</div>
-
-							<div class="chronicle-event">
-								<h4>⚖️ Повествовательница</h4>
-								<p>Война требует жертв, но Повествовательница решила иначе. Она взяла в руки перо и переписала судьбы тех, кто ещё не закалился в бою — менее сорока сражений. Сотни бойцов проснулись под чужими знамёнами. Свет забрал часть Тьмы, Тьма — часть Света. Тех, кто пережил сорок битв, чернила не тронули. Ветераны остались на своих позициях. Это не наказание — это шанс начать войну с чистого листа. Но теперь никто не знает, под чьим флагом проснётся завтра.</p>
-							</div>
-
-							<div class="chronicle-quote">
-								«Девять земель. Одна война. Одна правда. И лес, который помнит всех, кто в него вошёл.»
-								<span>— Повествовательница</span>
-							</div>
-
-							<div class="chronicle-aftermath">
-								<strong>Итог:</strong> Этернис в огне. Девять земель — это девять шагов к победе. Но когда падут Сияющий Шпиль и Зал Повествователя, решится не только судьба фракций. Решится, каким будет мир после войны.
-							</div>
-						</div>
-					</details>
-				</div>
-
-				<div class="chronicle-season" data-season="9">
-					<div class="season-marker"></div>
-					<details class="chronicle-card">
-						<summary>
-							<span class="chronicle-summary-row">
-								<span class="chronicle-title" style="color:var(--ice)">🌟 9: Нулевая хроника</span>
-								<span class="chronicle-badge"></span>
-							</span>
-						</summary>
-						<div class="chronicle-content">
-							<div class="chronicle-event">
-								<h4>🕯️ Девятая печать</h4>
-								<p>Восемь земель Этерниса были не только владениями, но и печатями. Арена, Эпицентр, Поле Павшего Клинка, Кузня, Порт, Бездна, Изумрудный Круг и Шпиль — каждая обрела своего хозяина в войне. Последней оставалась девятая — Зал Повествователя. Зал нельзя было взять силой, как берут землю. Но можно было не позволить противнику войти.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>✒️ Чужой почерк</h4>
-								<p>Повествовательница осталась в Зале одна: за дверью стояла стража, уже не её. Она взяла перо, чтобы записать конец войны, но перо не оставило следа. Она не потеряла память. Она потеряла право.</p>
-								<p style="margin-top:8px">На странице появилась строка. Почерк был её собственный — <em>«Это не мой почерк.»</em> Следом легла другая, короче и чётче: <em>«Проверка завершена.»</em></p>
-								<p style="margin-top:8px">В тот же час в таверне ГуангГуанг перечитал свою запись. Он помнил ставку, помнил тысячу лет — но имя исчезло. Пустота между словами была слишком аккуратной, чтобы быть обычным забыванием.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🌑 Голос, который слушал</h4>
-								<p>У края Бездны Аэлион услышал то, что слышал тысячу лет. И лишь теперь понял: это никогда не было тишиной. Голос не спрашивал, не звал и не угрожал. Он просто существовал. Аэлион не ответил.</p>
-								<p style="margin-top:8px">Зара почувствовала то же присутствие — не голос и не зов, а нечто, что всегда было рядом. Она не понимала, что слышит, но знала: оно слышит её. Она последовала за Аэлионом. Не из страха. Из любопытства. И это было страшнее.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>⚔️ Дверь, которую не открыли</h4>
-								<p>Свет подошёл к Залу, но не достиг двери. Перед ней стоял Аэлион — он пришёл сюда от Бездны, потому что голос звучал и здесь. За его спиной мёртвые, которые не знали ни усталости, ни сомнений.</p>
-								<p style="margin-top:8px">Он не отступил. Не пропустил никого. Тысячу лет назад он оставил там своё имя — и снова стоял перед этой дверью, будто мог удержать не только проход, но и то, что скрывалось за ним.</p>
-								<p style="margin-top:8px">Он не отдал перо никому. Но последний удар решил не он. Аэлион удержал дверь.</p>
-								<p style="margin-top:8px">Зал остался за Тьмой. Повествовательница осталась внутри. Однако победители не нашли пера: его не было ни на столе, ни в руках стражи, и оно не появилось после взятия Зала.</p>
-								<p style="margin-top:8px">А тот, кто писал поверх, не стоял ни у двери, ни за дверью. Из-за двери донёсся тихий скрип пера по бумаге.</p>
-							</div>
-							<div class="chronicle-quote">
-								«Я слышал этот голос тысячу лет. Теперь я знаю, чьё имя он произносил.»
-								<span>— Аэлион</span>
-							</div>
-							<div class="chronicle-aftermath">
-								<strong>Итог:</strong> Тьма взяла Зал — но не получила ни пера, ни триумфа. Свет сохранил шесть земель и не получил ни одной цитадели. Девятая печать сомкнулась на последнем ударе, а не на последнем слове. Повествовательница больше не пишет. ГуангГуанг больше не помнит, чьей была его ставка. Аэлион ушёл к Бездне — туда, где голос звучит громче всего. Зара последовала за ним. <strong>Шесть земель. Две цитадели. Один спор решён.</strong> Карта осталась. Но её больше нечем было читать.
-							</div>
-						</div>
-					</details>
-				</div>
-
-				<!-- ===== СЕЗОН 10 ===== раскомментировать при старте 10 сезона
-				<div class="chronicle-season" data-season="10">
-					<div class="season-marker"></div>
-					<details class="chronicle-card">
-						<summary>
-							<span class="chronicle-summary-row">
-								<span class="chronicle-title" style="color:var(--ice)">📖 10: Чей почерк</span>
-								<span class="chronicle-badge"></span>
-							</span>
-						</summary>
-						<div class="chronicle-content">
-							<div class="chronicle-event">
-								<h4>📖 Несовпадающие записи</h4>
-								<p>После Нулевой хроники в Этернисе начались расхождения. Старые записи описывали события иначе, чем их помнили участники. Даты совпадали, имена оставались на месте — но ход событий менялся.</p>
-								<p style="margin-top:8px">Это не было обычным забвением. Каждый спорный фрагмент выглядел так, будто всегда существовал именно в этой версии.</p>
-								<p style="margin-top:8px">Никто не мог доказать, что хроника изменилась. Потому что записи утверждали обратное.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🕯️ Свидетели</h4>
-								<p>Первыми начали пропадать не события, а люди. Бойцы Арены Тысячи Эхо помнили свои удары, помнили падение противников — но не могли назвать тех, с кем сражались. В старых отчётах появились пустые места там, где раньше стояли имена.</p>
-								<p style="margin-top:8px">Повествовательница узнала почерк. И сделала единственное, что ей оставалось: начала называть вслух тех, кого вычёркивали. Имя, произнесённое её голосом, держалось в памяти дольше, чем на бумаге.</p>
-								<p style="margin-top:8px">Но всякий, кто слушал слишком долго, помнил имя — и не мог вспомнить человека, которому оно принадлежало.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>✒️ Вторая хроника</h4>
-								<p>ГуангГуанг начал собирать записи, которые не принадлежали Залу: письма, дневники, рассказы бойцов — всё, что могло сохранить событие, не полагаясь на одну хронику. Он не пытался вернуть имя своей ставки. Он собирал потому, что больше не доверял тому, что оставалось записанным.</p>
-								<p style="margin-top:8px">Постепенно к нему понесли свидетельства те, кто не мог доказать свою память. Так появилась вторая хроника — собранная не одним автором, а многими руками.</p>
-								<p style="margin-top:8px">Каждое вписанное имя приходилось вычёркивать отдельно. И перо успевало не везде.</p>
-							</div>
-							<div class="chronicle-event">
-								<h4>🌑 Тот, кто остался в Клинке</h4>
-								<p>Аэлион вернулся к Бездне. Голос не стал громче и не стал ближе — но теперь он искал не ответ, а след: места, где история расходилась сама с собой.</p>
-								<p style="margin-top:8px">Зара заметила, что расхождения повторяются. Они не были случайными. И каждый раз, когда Аэлион находил очередной след, она ощущала присутствие — будто что-то наблюдало не за ними, а за тем, что они собирались обнаружить.</p>
-								<p style="margin-top:8px">За дверью снова скрипнуло перо. Но двери на этот раз не было.</p>
-								<p style="margin-top:8px">В одном из старых фрагментов Клинка появилась строка, которой прежде не было — зачёркнутая одним движением.</p>
-							</div>
-							<div class="chronicle-quote">
-								«Если это написано, значит, кто-то уже решил, что мы должны помнить именно так.»
-								<span>— ГуангГуанг</span>
-							</div>
-							<div class="chronicle-aftermath">
-								<strong>Итог:</strong> Этернис не потерял землю — он потерял право ручаться за своё прошлое. Записи больше не совпадают с памятью, а память — друг с другом. Повествовательница называет имена вслух, ГуангГуанг собирает свидетельства, Аэлион идёт по следу, который идёт за ним. Хроника продолжилась. Но теперь у неё есть читатели, которые не верят написанному.
-							</div>
-						</div>
-					</details>
-				</div>
-				===== конец сезона 10 ===== -->
-            </div>
-        </div>
-
-        <!-- Легенда о восстановлении -->
-        <div class="section gold">
-            <div class="section-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+<div class="chronicle-container">
+<div class="chronicle-arc">
+<div class="chronicle-arc-heading"><span aria-hidden="true" class="chronicle-arc-icon"><svg viewbox="0 0 36 36"><path d="M9 5.5h13l6 6V30a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z"></path><path d="M22 5.5v6h6M12 16h12M12 21h12M12 26h8"></path><path d="M4 9v22a2 2 0 0 0 2 2h17" opacity=".55"></path></svg></span><div><div class="chronicle-arc-kicker">СЮЖЕТНАЯ АРКА I</div><h3>Наследие Раскола</h3><p>Мир научился жить после Раскола. Но тот, кого считали погибшим, всё ещё ждал своего возвращения.</p></div></div>
+<div class="chronicle-season" data-act="arc1-act1"><div class="season-marker"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--gold)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="m12 2 7 8-7 12-7-12 7-8Z"></path><path d="m5 10 7 3 7-3M12 2v11"></path></svg></span>Акт I. Мир после падения</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>⚡ Осколки нового мира</h4><p>Когда Солнечный Клинок покинул небеса, реальность раскололась. Его осколки разлетелись по Этернису и наделили смертных невиданной силой. Первым один из них поднял паладин Аэлион. Вокруг него собрались те, кто искал опору в наступившем хаосе: так возник Орден Света. На месте падения Клинка вырос Сияющий Шпиль — знак надежды на то, что расколотый мир ещё можно удержать. Но в осколке Аэлиона сохранились слова, которым однажды предстояло поставить под сомнение привычное объяснение Раскола.</p><p style="margin-top:8px">Порядок, который принёс Орден, проверяли на Арене Тысячи Эхо. Первые поединки здесь часто заканчивались смертью. Аэлион не знал поражений, но не добивал тех, кого побеждал: он оставлял им жизнь и право самим решить, что делать дальше. Некоторые принимали его предложение и вступали в Орден. Так Арена стала больше, чем местом состязаний: здесь решались споры, определялись союзники и складывалась судьба земель.</p></div>
+<div class="chronicle-event"><h4>🌑 Исчезновение Аэлиона</h4><p>Но даже созданный Аэлионом порядок не остановил новую войну. Во время Великой Битвы Раскола основатель дошёл до самого эпицентра и шагнул в него. После этого его больше никто не видел. Мир решил, что Аэлион погиб. Только осколок, оставшийся в Сияющем Шпиле, не остыл. В нём продолжало жить тепло — единственный след, не позволявший поставить точку в судьбе основателя.</p></div>
+<div class="chronicle-quote">«Я думал, что спасаю мир. Я ошибался. Я спасал только себя... Клинок не падал. Его отпустили.»<span>— Осколок Аэлиона</span></div>
+<div class="chronicle-event"><h4>🐱 Народы, пришедшие вслед за Расколом</h4><p>Пока одни пытались закрепить новый порядок, Этернис продолжал меняться. В Порт Дрейфующих вошли корабли без капитанов. На них прибыли Табакси — народ, не помнивший своего прошлого и не оставивший следов в истории до Раскола. Их появление принесло миру новые вопросы: Табакси принесли с собой любопытство, игральные кости и вопросы без ответов. В рассказе капитана было девять спутников, при выходе из Порта их стало восемь, но никто не мог вспомнить, кто исчез, а все девять имён по-прежнему значились в списке.</p><div class="chronicle-quote">«Нас было девять, когда мы вошли в Порт. Нас стало восемь, когда мы вышли. Но мы не помним, кто ушёл. Мы проверили имена. Все девять на месте.»<span>— Табакси-капитан</span></div><p style="margin-top:8px">Дворфы зажгли Кузню Расколотых. Орки спустились с гор не ради войны, а ради испытания. Эльфы отступили глубже в леса. Нежить пробудилась. К Свету и Тьме добавились те, кто не желал присягать ни одной стороне. Этернис перестал быть миром двух лагерей: возникла третья сила — те, кто сохранял собственную волю.</p></div>
+<div class="chronicle-event"><h4>✒️ Начало Хроник</h4><p>Повествовательница начала записывать происходящее. Её слово обладало силой, но история Аэлиона осталась незавершённой: для него она не написала финала. Тем временем Арена Тысячи Эхо закрепилась как место, где решались судьбы земель, а хрупкое равновесие между народами стало новым порядком Этерниса.</p></div>
+<div class="chronicle-aftermath"><strong>Перелом:</strong> Этернис обрёл новый порядок, но исчезновение Аэлиона оставило в его основании незакрытый вопрос. Тёплый осколок в Шпиле стал единственным свидетельством того, что история основателя могла быть ещё не окончена.</div>
+</div></details></div>
+<div class="chronicle-season" data-act="arc1-act2"><div class="season-marker"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--ice)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="M12 3v15M9 18h6M10 21h4M9 7h6l-1 3h-4l-1-3Z"></path><path d="M5 4c-2 2-2 5 0 7M19 4c2 2 2 5 0 7" opacity=".7"></path></svg></span>Акт II. Дорога в Бездну</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>😈 Голос из Разлома</h4><p>Однако Разлом, поглотивший Аэлиона, не оставался безмолвным. Из него вышли Тифлинги — потомки союза смертных и демонов. Их появления опасались, но первый из них, поднявший осколок, услышал из Бездны голос. Это был не приказ хозяина и не угроза: с ним говорили как с равным. Так стало ясно, что за Разломом есть нечто живое — и что исчезновение Аэлиона могло быть не концом его пути.</p></div>
+<div class="chronicle-event"><h4>🕯️ Весть о живом основателе</h4><p>Весть из Бездны подтвердила, что тепло осколка в Сияющем Шпиле не было случайностью: Аэлион был жив. Тысячу лет он провёл там один, и всё это время связь с осколком не прерывалась. Для Серафима, ученика основателя, эта весть стала ответом на долгие годы ожидания. Он отправился искать учителя — узнать, кем тот стал за тысячу лет одиночества. В путь вместе с ним вышли Зара, уже слышавшая зов Бездны, Чемпион Великой Лиги, ГуангГуанг и Повествовательница.</p></div>
+<div class="chronicle-quote">«Аэлион жив. Тысячу лет он провёл в Бездне. Один. Я отправляюсь за ним. Не ждите нас. Но молитесь.»<span>— Из манифеста Серафима</span></div>
+<div class="chronicle-event"><h4>🕳️ Четыре недели пути</h4><p>Экспедиция пересекла Разлом и углубилась в Бездну. Путь занял четыре недели. На третьей неделе ГуангГуанг пропал, не оставив объяснений. Когда остальные продолжили путь, он уже добрался до Аэлиона и сидел рядом с ним у костра, спокойно попивая пиво. Тысяча лет разлуки, казалось, ничуть его не смутила.</p></div>
+<div class="chronicle-event"><h4>💀 Тот, кто удерживал проход</h4><p>В глубине Бездны они нашли Аэлиона на троне. Тысяча лет одиночества изменили его: перед ними сидел уже не прежний паладин, а нежить. Он не искал спасения и не собирался возвращаться к прежней жизни. Всё это время Аэлион удерживал Разлом открытым, чтобы Серафим смог пройти к нему и забрать осколок. Когда ученик наконец появился перед ним, основатель передал ему осколок. Сам же он отказался идти назад.</p></div>
+<div class="chronicle-quote">«Я держал Разлом открытым, чтобы ты нашёл дорогу. Ты пришёл. Теперь веди. Я свой путь закончил.»<span>— Аэлион, Серафиму</span></div>
+<div class="chronicle-event"><h4>🎲 Ставка длиной в тысячу лет</h4><p>У костра ГуангГуанг объяснил, почему встретил Аэлиона так, будто расставания не было. Тысячу лет назад он сделал ставку на то, что основатель однажды выберет правильную сторону. Но что именно ГуангГуанг считал выигрышем, он не сказал; ставка оставалась открытой. Серафим возвращался с осколком и правом вести Орден. Однако в дневнике Повествовательницы сохранилось то, чего ученик не произнёс вслух: тайная молитва о смерти собственного наставника.</p></div>
+<div class="chronicle-aftermath"><strong>Перелом:</strong> Экспедиция нашла Аэлиона, но не вернула его Свету. Серафим вернулся с осколком и новым бременем лидерства; вместе с ним в мир вернулась правда, которую Орден не был готов принять.</div>
+</div></details></div>
+<div class="chronicle-season" data-act="arc1-act3"><div class="season-marker"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--purple)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="m4 4 16 16M20 4 4 20M3 3l4 1 1 4-4-1-1-4ZM17 17l4 1 1 4-4-1-1-4ZM17 3l4 1 1 4-4-1-1-4ZM3 17l4 1 1 4-4-1-1-4Z"></path></svg></span>Акт III. Наследники и выбор</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>📓 Раскол внутри Ордена</h4><p>Когда дневник Повествовательницы прочитали, спор о судьбе Аэлиона превратился в раскол самого Ордена Света. Хранители настаивали, что основатель жив и трон должен оставаться пустым до его возвращения. Реформаторы считали, что Аэлион сам передал осколок Серафиму, а значит, ученик вправе вести Орден дальше. Инквизиторы не доверяли ни одному из них: молитва Серафима казалась им предательством, а тысяча лет Аэлиона в Бездне — достаточной причиной усомниться, что прежний основатель всё ещё принадлежит Свету. Они требовали создать новый Орден без учителя и ученика.</p><div class="faction-splits"><div class="faction-split keeper"><strong>Хранители</strong><span>«Аэлион жив. Мы ждём.» Старые рыцари и потомки первых паладинов, хранящие традицию. Их цвет — тёплое золото.</span></div><div class="faction-split reformer"><strong>Реформаторы</strong><span>«Учитель выбрал ученика. Мы идём дальше.» Серафим и молодые рыцари, признающие его новым главой. Их цвет — ледяное золото.</span></div><div class="faction-split inquisitor"><strong>Инквизиторы</strong><span>«Он молился о смерти учителя. Бездна слышала.» Они отвергают и ученика, и учителя, требуя построить новый Орден. Их цвет — белое золото.</span></div></div></div>
+<div class="chronicle-event"><h4>⚖️ Стороны выбирают путь</h4><p>Хранители, Реформаторы и Инквизиторы начали бороться за будущее Ордена. Решать спор должны были игроки и дуэли. Одновременно Бездна стала восьмой локацией Этерниса, а Культ Тьмы наблюдал за конфликтом и набирал силу. Вопрос о том, кто унаследует дело Аэлиона, перестал быть внутренним делом Ордена: от ответа зависело равновесие всего мира.</p></div>
+<div class="chronicle-quote">«Он молился о смерти учителя. И Бездна слышала эту молитву. А учитель — разве он всё ещё наш? Тысяча лет в Бездне не делает святым.»<span>— Инквизитор</span></div>
+<div class="chronicle-event"><h4>🌀 Наследники Осколка</h4><p>На Арене прошёл парный турнир 2×2. Победители стали Наследниками Осколка: новый порядок должен был опираться не только на силу одиночного бойца, но и на союз. И именно тогда Аэлион вновь появился у Эпицентра Раскола. Он пришёл не сияющим основателем, а молчаливой нежитью; рядом с ним шёл ГуангГуанг. Тот держался так же непринуждённо, как в Бездне: молчал и пил пиво, словно возвращение спустя тысячу лет было для него обычной встречей.</p></div>
+<div class="chronicle-event"><h4>🌑 Основатель выбирает Тьму</h4><p>Серафим встретился с учителем наедине. Аэлион подтвердил, что осколок и право вести Орден остаются за учеником, но сам направился не в Сияющий Шпиль, а в Зал Повествователя. Реформаторы увидели в этом подтверждение права Серафима вести Свет. Для Хранителей его выбор означал, что ожидание возвращения основателя не изменит нового положения дел; Инквизиторы же по-прежнему не доверяли ни учителю, ни ученику. Повествовательница встретила Аэлиона так, словно тысячу лет ждала именно этого мгновения.</p></div>
+<div class="chronicle-quote">«Ты пришёл. Значит, я дописала правильно... Я оставила пустую страницу для тебя.»<span>— Повествовательница</span></div>
+<div class="chronicle-event"><h4>🎲 Ставка остаётся открытой</h4><p>ГуангГуанг вернулся в таверну. На вопрос о разговоре у костра он не ответил прямо, лишь повторил, что тысячу лет назад сделал ставку, связанную с Аэлионом. Он помнил, с чем была связана его ставка, но не спешил раскрывать, что именно считал выигрышем. Ставка всё ещё не сыграла. Теперь Серафим вёл Свет, Аэлион оказался во Тьме, а вопрос о том, кто поведёт сам Культ, оставался открытым. Ответ предстояло дать Арене.</p></div>
+<div class="chronicle-aftermath"><strong>Итог арки:</strong> Раскол перестал быть спором о преемнике. Учитель и ученик оказались по разные стороны, а наследие Аэлиона стало основанием для двух противоположных сил.</div>
+</div></details></div>
+</div>
+<div class="chronicle-arc">
+<div class="chronicle-arc-heading"><span aria-hidden="true" class="chronicle-arc-icon"><svg viewbox="0 0 36 36"><path d="m8 5 4-2 3 3-2 4-4-1-1-4Z"></path><path d="m28 5-4-2-3 3 2 4 4-1 1-4Z"></path><path d="m11 10 16 17M25 10 9 27"></path><path d="m24 27 4 4M8 27l-4 4M14 13l-3 3M22 13l3 3"></path><path d="m16 18 4 4" opacity=".5"></path></svg></span><div><div class="chronicle-arc-kicker">СЮЖЕТНАЯ АРКА II</div><h3>Война двух истин</h3><p>Учитель и ученик оказались по разные стороны. Девять печатей стали ставкой в войне, где каждая сторона верит в свою правду.</p></div></div>
+<div class="chronicle-season" data-act="arc2-act1"><div class="season-marker"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--gold)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="M4 5h16v14H4zM4 8l8 5 8-5M12 13v6"></path></svg></span>Акт IV. Знамёна войны</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>⚗️ Союз Света</h4><p>Серафим готовил Орден к открытому столкновению. Дворфы, прежде державшиеся в стороне, окончательно признали право Серафима вести Свет: Кузня Расколотых присягнула Ордену, и её молоты стали работать для грядущей войны. Вместе с ними на сторону Света выступили Алхимики — мастера подземных лабораторий, которые не ковали осколки, а изучали их свойства и растворяли их в зельях.</p></div>
+<div class="chronicle-event"><h4>💀 Армия Аэлиона</h4><p>Аэлион не пытался вернуть себе место в Ордене. Он обратился к тем, кого Свет и остальные силы Этерниса предпочли не замечать: к нежити, изгнанникам и тем, кто однажды переступил черту и уже не мог вернуться назад. Он не требовал оправданий и не обещал очищения. Он просто предлагал им место рядом с собой: «Идите за мной — и вам больше не придётся прятаться.» Так Культ Тьмы получил то, чего ему прежде недоставало: не только голос и знамя, но и армию, готовую выйти из тени.</p></div>
+<div class="chronicle-event"><h4>✒️ Повествовательница между сторонами</h4><p>Повествовательница поддержала Аэлиона, когда он вернулся в Этернис и собрал вокруг себя тех, кого отвергли другие силы. Её собственные цели и отношение к будущему Культа по-прежнему оставались тайной. Серафим видел, что учитель вернулся не к нему, а за теми, кому больше некуда было идти. Свет собирал Орден, дворфов и Алхимиков; Тьма — нежить и отверженных.</p></div>
+<div class="chronicle-quote">«Он не вернулся, чтобы ждать. Он вернулся, чтобы вести.»<span>— Повествовательница</span></div>
+<div class="chronicle-aftermath"><strong>Перелом:</strong> Противостояние стало военным. Свет и Тьма больше не были только убеждениями или сторонами на Арене — за каждым из двух лидеров стояли армии, готовые сражаться за его правду.</div>
+</div></details></div>
+<div class="chronicle-season" data-act="arc2-act2"><div class="season-marker"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--red)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4Z"></path><path d="m8 12 3 3 5-6"></path></svg></span>Акт V. Девять печатей</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>🗺️ Война за земли</h4><p>Когда обе стороны собрали силы, война вышла за пределы Арены. Вместо отдельных дуэлей началась борьба за девять территорий Этерниса — девять печатей, каждая из которых имела значение в исходе войны. Чтобы захватить очередную территорию, фракции требовалось первой набрать 150 побед; после захвата счёт обнулялся, и борьба переходила дальше. Две из девяти территорий занимали особое положение: Сияющий Шпиль и Зал Повествователя были столицами своих сил и одновременно главными цитаделями. За эти две территории начислялось вдвое больше очков.</p></div>
+<div class="chronicle-event"><h4>🌲 Лес, который не присягнул</h4><p>Война добралась до Изумрудного Круга. Эльфы больше не могли оставаться в стороне и защищали собственный лес. Их могли относить к стороне Тьмы, но сами эльфы не присягали ни Свету, ни Культу: они служили только Лесу. Изумрудный Круг оказался между силами, претендовавшими на его земли и древнюю магию корней. Он лежал между снежными пиками орков и раскалёнными горнами дворфов; тот, кто захватил бы лес, получил бы доступ к магии корней, питающей этот мир. Теперь сам лес стал участником войны, не принимая чужих знамен.</p></div>
+<div class="chronicle-event"><h4>⚔️ Учитель и ученик на поле боя</h4><p>И всё же главные противники так и не встретились на Арене. Аэлион и Серафим не вызвали друг друга на личную дуэль: за них говорили армии. Под знаменем Серафима выступал Свет, под знаменем Аэлиона — Тьма. Каждая взятая земля становилась новым ответом на вопрос, который когда-то расколол Орден: чья правда переживёт другую?</p></div>
+<div class="chronicle-event"><h4>⚖️ Перо меняет расстановку сил</h4><p>Повествовательница не сражалась сама, но её перо вмешивалось в распределение бойцов. Те, за кем было меньше сорока сражений, могли оказаться под другим знаменем: их судьбы она переписала, переместив между фракциями. Ветераны, прошедшие сорок и более битв, остались на своих позициях. Даже во время войны перо продолжало менять то, что мечи не могли решить напрямую.</p></div>
+<div class="chronicle-quote">«Девять земель. Одна война. Одна правда. И лес, который помнит всех, кто в него вошёл.»<span>— Повествовательница</span></div>
+<div class="chronicle-event"><h4>🕯️ Последняя цитадель</h4><p>Восемь печатей уже определяли ход войны: семь территорий — Арена, Эпицентр, Поле Павшего Клинка, Кузня, Порт, Бездна и Изумрудный Круг — и столица Ордена, Сияющий Шпиль. Девятой оставался Зал Повествователя — столица Культа и вторая главная цитадель. Его нельзя было захватить обычным способом: решало не разрушение стен, а способность удержать проход и не позволить противнику войти внутрь.</p></div>
+<div class="chronicle-aftermath"><strong>Перелом:</strong> Война дошла до последней печати — Зала, где хранилась Хроника. Борьба за территории превратилась в борьбу за место, из которого сама история Этерниса получала своё имя и порядок.</div>
+</div></details></div>
+<div class="chronicle-season" data-act="arc2-act3"><div class="season-marker"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--ice)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8M8 16h5"></path><path d="m3 5 0 16 13 0" opacity=".55"></path></svg></span>Акт VI. Нулевая хроника</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>✒️ Перо перестаёт ей подчиняться</h4><p>Когда решалась судьба Зала, Повествовательница осталась внутри. За дверью стояла стража, которая больше ей не подчинялась. Она попыталась записать конец войны, но перо не оставило на странице ни черты. Она помнила всё, что произошло; исчезло не знание, а возможность закрепить его собственным словом. Тогда на странице проступила фраза, написанная её рукой: «Это не мой почерк.» Следом появилась другая строка — ровная и чужая: «Проверка завершена.»</p></div>
+<div class="chronicle-event"><h4>🎲 Имя, исчезнувшее из ставки</h4><p>В то же время ГуангГуанг перечитал свою старую запись. Он помнил саму ставку и помнил, что сделал её тысячу лет назад. Но в записи имя того, на кого он поставил, исчезло. Пустота была слишком аккуратной, чтобы принять её за обычную забывчивость: память ГуангГуанга ещё хранила имя, а документ уже отрицал, что оно когда-либо там было.</p></div>
+<div class="chronicle-event"><h4>🌑 Голос у края Бездны</h4><p>Аэлион снова услышал голос, который сопровождал его тысячу лет. Теперь он понял, что это никогда не было тишиной. Голос не приказывал и не угрожал. Иногда он звучал как обращение равного, но чаще оставался присутствием, которое Аэлион научился различать, даже когда оно молчало. Зара почувствовала то же присутствие. Она не понимала его природы, но знала, что оно слышит её, и последовала за Аэлионом не из страха, а из любопытства.</p></div>
+<div class="chronicle-event"><h4>🚪 Дверь, которую удержал Аэлион</h4><p>Свет подошёл к Залу, но перед входом встал Аэлион. Он пришёл от Бездны, потому что голос звучал и здесь; за его спиной стояла нежить, не знавшая усталости и сомнений. Аэлион не отступил и не пропустил противника. Он удержал дверь и не пропустил Свет внутрь. Тысячу лет назад он оставил там своё имя — теперь он снова стоял перед этим проходом, словно мог удержать не только дверь, но и то, что скрывалось за ней. Перо исчезло — его забрала неизвестная третья сила. Повествовательница не смогла завершить Хронику, а последний удар в этой войне решил не тот, кто держал перо, и даже не тот, кто пытался удержать дверь.</p><p style="margin-top:8px">Зал остался за Тьмой, а Повествовательница — внутри. Но победа не принесла Культу того, за чем он пришёл: пера нигде не оказалось. Его не было ни на столе, ни у стражи. Тот, кто писал поверх слов Повествовательницы, не стоял ни у двери, ни за ней. За закрытым проходом продолжал звучать тихий скрип пера по бумаге. Война за земли закончилась, но завершить Хронику не удалось.</p></div>
+<div class="chronicle-quote">«Я слышал этот голос тысячу лет. Теперь я знаю, чьё имя он произносил.»<span>— Аэлион</span></div>
+<div class="chronicle-aftermath"><strong>Итог арки:</strong> Тьма удержала Зал, но не получила пера и не одержала окончательной победы. Свет сохранил шесть земель, однако распределение остальных владений и судьба второй цитадели не стали ясны даже после завершения кампании. Девятая печать сомкнулась не последним словом Повествовательницы, а исходом последнего столкновения у Зала. После событий в Зале способности Повествовательницы изменились. Она больше не могла влиять на Хронику так, как прежде. Что именно изменилось и сохранилась ли прежняя сила её пера, оставалось неизвестным. ГуангГуанг помнил свою ставку, но её запись была изменена. Аэлион возвращался к Бездне, и Зара следовала за ним. Карта сохранилась, но прежняя Хроника больше не могла служить надёжным ключом к ней.</div>
+</div></details></div>
+</div>
+<div aria-hidden="true" class="chronicle-arc" hidden="" id="chronicle-arc-3">
+<div class="chronicle-arc-heading"><span aria-hidden="true" class="chronicle-arc-icon"><svg viewbox="0 0 36 36"><path d="M8 29 24 7l5 4-16 22-5-4Z"></path><path d="m24 7 3-3 5 4-3 3M8 29l-2 5 7-2M11 25l5 4"></path><path d="M5 8h8M5 13h5" opacity=".7"></path></svg></span><div><div class="chronicle-arc-kicker">СЮЖЕТНАЯ АРКА III</div><h3>Вторая хроника</h3><p>Когда записи начинают лгать, а память стирает людей, Этернис пытается сохранить правду. Но кто-то продолжает переписывать прошлое.</p></div></div>
+<div class="chronicle-season" data-act="arc3-act1"><div class="season-marker current"></div><details class="chronicle-card"><summary><span class="chronicle-summary-row"><span class="chronicle-title" style="color:var(--ice)"><span aria-hidden="true" class="chronicle-act-icon"><svg viewbox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h7M8 16h5"></path><path d="m16 13 4-4 2 2-4 4-3 1 1-3Z"></path></svg></span>Акт VII. Чей почерк</span></span></summary><div class="chronicle-content">
+<div class="chronicle-event"><h4>📖 Записи, которые не совпадают</h4><p>После падения Зала Этернис не вернулся к прежней жизни. Воины продолжали помнить битвы, города — свои стены, а народы — старые клятвы, но письменные свидетельства всё чаще расходились с тем, что помнили очевидцы. Даты и имена оставались на месте, однако события оказывались переставлены, а изменённые строки выглядели так, будто всегда были написаны именно так. Никто не мог доказать, что прошлое переписали: документы свидетельствовали, что ничего не менялось.</p></div>
+<div class="chronicle-event"><h4>🕯️ Исчезают не события, а люди</h4><p>Затем из памяти начали пропадать сами свидетели. Бойцы Арены помнили удары и поверженных противников, но не могли вспомнить, с кем сражались. В старых отчётах на месте имён возникали пустоты. Повествовательница узнала тот самый почерк, который в Зале назвала не своим и который появлялся поверх её записей, — и стала произносить вслух имена тех, кого вычёркивали. Произнесённое имя держалось в памяти дольше, чем написанное на бумаге, но слушатели постепенно сохраняли только имя — человека за ним вспомнить уже не могли.</p></div>
+<div class="chronicle-event"><h4>✒️ Свидетельства вместо единственного автора</h4><p>ГуангГуанг понял, что одной записи больше недостаточно. Он стал собирать всё, что хранилось за пределами Зала: письма, дневники, свидетельства бойцов и заметки тех, кто оказался рядом с важными событиями. Он не пытался вернуть имя из своей ставки. Ему нужно было сохранить сами события — не в одном свитке и не от лица одного автора. К нему потянулись люди, чьи воспоминания не совпадали с документами. Из их свидетельств постепенно сложилась Вторая хроника: множество записей, сделанных разными руками. Но стоило вписать чьё-то имя, как кто-то вычёркивал его снова. Кто это делал, никто не знал; исправления появлялись в разных местах, и никто не успевал уследить за ними всеми.</p></div>
+<div class="chronicle-event"><h4>🌑 След, который ведёт к Клинку</h4><p>Аэлион снова направился к Бездне. Тысячу лет он прислушивался к голосу; теперь же стал искать следы его присутствия — места, где история противоречила сама себе. Зара, уже чувствовавшая то же присутствие у Бездны, уловила закономерность: расхождения повторялись и не были случайными. Каждый раз, когда Аэлион находил очередной след, она ощущала присутствие, которое наблюдало не за ними, а за тем, что они собирались обнаружить.</p><p style="margin-top:8px">Скрип пера повторился — тот же, что доносился из-за двери Зала. Но теперь самой двери уже не было. В одном из старых фрагментов Клинка появилась новая строка — и была перечёркнута одним движением.</p></div>
+<div class="chronicle-quote">«Если это написано, значит, кто-то уже решил, что мы должны помнить именно так.»<span>— ГуангГуанг</span></div>
+<div class="chronicle-aftermath"><strong>Итог:</strong> Этернис не потерял землю — он потерял право ручаться за своё прошлое. Записи больше не совпадают с памятью, а память — друг с другом. Повествовательница произносит имена, ГуангГуанг собирает свидетельства, Аэлион идёт по следу, который, кажется, ведёт его за собой. Хроника продолжается, но теперь её читатели не верят написанному.</div>
+</div></details></div>
+</div>
+</div>
+</div>
+<!-- Легенда о восстановлении -->
+<div class="section gold">
+<div class="section-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
                 Легенда о восстановлении
             </div>
-            <div class="lore-block">
-                <p>Говорят, что тот, кто соберёт все осколки, сможет восстановить Солнечный Клинок и... никто не знает, что произойдёт дальше. Может, мир обретёт покой. А может, расколется окончательно.</p>
-            </div>
-        </div>
-
-        <!-- CTA -->
-        <div class="section gold">
-            <div class="cta-block">
-                <p>Вы — искатель осколков. Выбирайте путь: встать под знамя 
+<div class="lore-block">
+<p>Говорят, что тот, кто соберёт все осколки, сможет восстановить Солнечный Клинок. Никто не знает, что произойдёт, если это удастся. Может, мир обретёт покой. А может, расколется окончательно.</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="section gold">
+<div class="cta-block">
+<p>Вы — искатель осколков. Выбирайте путь: встать под знамя 
                     <span style="color:var(--gold);font-weight:600; display:inline-flex; align-items:center; gap:4px; vertical-align:middle;">
-                        <img src="icons/faction_light.png" style="width:18px;height:18px;object-fit:contain;" data-hide-on-error="true"> Ордена Света
+<img data-hide-on-error="true" src="icons/faction_light.png" style="width:18px;height:18px;object-fit:contain;"/> Ордена Света
                     </span> 
                     или принять 
                     <span style="color:var(--purple);font-weight:600; display:inline-flex; align-items:center; gap:4px; vertical-align:middle;">
-                        <img src="icons/faction_dark.png" style="width:18px;height:18px;object-fit:contain;" data-hide-on-error="true"> тьму Культа
+<img data-hide-on-error="true" src="icons/faction_dark.png" style="width:18px;height:18px;object-fit:contain;"/> тьму Культа
                     </span>
-                </p>
-                <p>Сражайтесь на Арене, побеждайте в турнирах, собирайте осколки</p>
-                <p class="big-text">Добро пожаловать на Раскол</p>
-            </div>
-        </div>
-
-    </div>
-
-    <a href="https://www.donationalerts.com/r/rvotaenota" target="_blank" class="beer-btn" title="Угостить пивом 🍺">🍺</a>
-<button class="scroll-top" id="scrollTop" type="button" data-action="scroll-top" aria-label="Наверх">↑</button>
-
+</p>
+<p>Сражайтесь на Арене, побеждайте в турнирах, собирайте осколки</p>
+<p class="big-text">Добро пожаловать в Этернис</p>
+</div>
+</div>
+</div>
+<a class="beer-btn" href="https://www.donationalerts.com/r/rvotaenota" target="_blank" title="Угостить пивом 🍺">🍺</a>
+<button aria-label="Наверх" class="scroll-top" data-action="scroll-top" id="scrollTop" type="button">↑</button>
 <script>
-        // === СЕЗОНЫ ===
-        const CURRENT_SEASON = 9;
-        const SEASON_BADGE = {
-            completed: 'completed',
-            ongoing: 'ongoing',
-            upcoming: 'upcoming'
-        };
-        const SEASON_TEXT = {
-            completed: 'Завершён',
-            ongoing: 'Идёт сейчас',
-            upcoming: 'Впереди'
-        };
-
-        function applySeasonBadges() {
-            const blocks = document.querySelectorAll('.chronicle-season');
-            blocks.forEach(function (block) {
-                const num = Number(block.dataset.season);
-                if (!num) return;
-                const state = num < CURRENT_SEASON ? 'completed'
-                            : num === CURRENT_SEASON ? 'ongoing'
-                            : 'upcoming';
-
-                const badge = block.querySelector('.chronicle-badge');
-                if (badge) {
-                    badge.className = 'chronicle-badge ' + SEASON_BADGE[state];
-                    badge.textContent = SEASON_TEXT[state];
-                }
-
-                const marker = block.querySelector('.season-marker');
-                if (marker) {
-                    marker.classList.toggle('current', state === 'ongoing');
-                }
-
-                const details = block.querySelector('details.chronicle-card');
-                if (details) {
-                    if (state === 'ongoing') details.setAttribute('open', '');
-                    else details.removeAttribute('open');
-                }
-            });
-        }
-		
 		// === ЕДИНАЯ ФУНКЦИЯ ДЛЯ ИКОНОК ФРАКЦИЙ ===
 		function factionIcon(factionName, size = 20) {
 			if (factionName === 'Орден Света' || factionName === 'Свет')
@@ -1281,7 +952,6 @@
         }
 
         // === ЗАПУСК ===
-        applySeasonBadges();
         restoreTheme();
         bindPageEvents();
         renderRaces();
