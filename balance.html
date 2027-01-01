@@ -2201,7 +2201,7 @@ function dungeon_runOne(race, cls) {
         wDmg[wave] = wd; wMobDmg[wave] = wmd;
         if (hhp <= 0) { chp = 0; break; }
         if (isBoss) hhp = chp;
-        else { const hl = 20 + wave * 2; hhp = Math.min(hhp + hl, chp + 30); if (f === 0) hhp = Math.min(hhp + 10, chp + 30); }
+        else { const hl = 20 + wave * 2; hhp = Math.min(hhp + hl, chp + 30); if (f === 0) hhp = Math.min(hhp + 15, chp + 30); }
         chp = hhp;
         if (Math.random() * 100 <= (isBoss ? 70 : 35) + (f === 7 ? 15 : 0)) {
             art++;
