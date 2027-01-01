@@ -751,7 +751,7 @@ function compareBySkillChain(a, b) {
             const isFinished = activeIdx >= TERRITORIES.length;
             const active = TERRITORIES[activeIdx];
             const score = tw.activeScore || { light: 0, dark: 0 };
-            const MAX_PTS = 150;
+            const MAX_PTS = 100;
             const ico = factionPng(20);
             const icoBig = factionPng(28);
             const icoHist = factionPng(14);
@@ -1605,7 +1605,7 @@ function compareBySkillChain(a, b) {
             const activeScore = tw.activeScore || { light: 0, dark: 0 };
             const icoBig = factionPng(24);
             const icoSm  = factionPng(14);
-            const GOAL = 150;
+            const GOAL = 100;
             const total = TERRITORIES.length;
             const isFinished = activeIdx >= total;
             const active = TERRITORIES[activeIdx];
